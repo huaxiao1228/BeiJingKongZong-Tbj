@@ -1,0 +1,142 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:gifLib="clr-namespace:Hnbc.DSMain.Common"
+        xmlns:localNuber="clr-namespace:VirtualKeyboard.Nuber"
+        xmlns:localLetter="clr-namespace:VirtualKeyboard.Letter"
+        xmlns:Microsoft_Windows_Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"
+        
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" x:Class="Hnbc.DSMain.LoginView"
+        
+        Title="登录" Height="631"  Background="{x:Null}" WindowStyle="None"  AllowsTransparency="True" Width="862" WindowStartupLocation="CenterScreen" 
+       
+        Icon="/Hnbc.DSMain;component/logo.ico"  Closing="Window_Closing">
+    <Grid HorizontalAlignment="Stretch" MouseLeftButtonDown="Grid_MouseLeftButtonDown"  VerticalAlignment="Stretch" Height="592" Width="839">
+        <Border CornerRadius="1,1,1,1" Height="Auto">
+            <Border.Background>
+                <ImageBrush ImageSource="/Hnbc.DSMain;component/Resources/Img/mainBackground.png" />
+            </Border.Background>
+        </Border>
+        <Button Content="登录" FontSize="35" Height="76"  TabIndex="10"   HorizontalAlignment="Center"  x:Name="BtnLogin" VerticalAlignment="Center" Width="207" Click="BtnLogin_Click" Margin="274,459,358,57" />
+
+        <Button Content="取消" FontSize="35" Height="76"   TabIndex="11" HorizontalAlignment="Center" Margin="611,459,25,57" x:Name="BtnCancle" VerticalAlignment="Center" Width="203" Click="BtnCancle_Click" />
+        <Label Content="密   码"  Foreground="White" FontSize="35" Height="55" HorizontalAlignment="Left" Margin="272,0,0,172" x:Name="labPwd" VerticalAlignment="Bottom" />
+        <Label Content="用户名"   Foreground="White"  FontSize="35" Height="54" HorizontalAlignment="Left" Margin="268,283,0,0" x:Name="labLonName" VerticalAlignment="Top" />
+
+
+        <!--</StackPanel>-->
+
+
+        <!--<ComboBox Name="txtLoginName"  Margin="0,284,85,0" TabIndex="8" Height="50" FontSize="30"   IsEditable="True"   PreviewTextInput="txtLoginName_PreviewTextInput_1" 
+                VerticalAlignment="Top"
+                HorizontalAlignment="Right"
+                localLetter:PopupKeyboard.Placement="Bottom"
+                localLetter:PopupKeyboard.PlacementTarget="{Binding ElementName=txtLoginName}"
+                localLetter:PopupKeyboard.HorizontalOffset="315" 
+                localLetter:PopupKeyboard.IsEnabled="true"
+                 Width="315" />-->
+
+        <TextBox x:Name="txtLoginName"  
+                
+			Width="312"
+			Margin="439,293,88,256"
+			VerticalContentAlignment="Center" Loaded="txtSearch_Loaded"
+			localNuber:PopupKeyboard.Placement="Bottom"
+			localNuber:PopupKeyboard.PlacementTarget="{Binding ElementName=txtLoginName}"
+			localNuber:PopupKeyboard.HorizontalOffset="315"
+			localNuber:PopupKeyboard.VerticalOffset="-50" 
+          
+			localNuber:PopupKeyboard.Height="120"
+			localNuber:PopupKeyboard.Width="240" 
+                 
+			localNuber:PopupKeyboard.IsEnabled="true"
+          
+			localNuber:PopupKeyboard.State="Hidden"
+			FontSize="30"
+			TextChanged="txtSearch_TextChanged">
+            <TextBox.Resources>
+                <LinearGradientBrush x:Key="TextBoxBorder" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,20">
+                    <GradientStop Offset="0.05" Color="#ABADB3" />
+                    <GradientStop Offset="0.07" Color="#E2E3EA" />
+                    <GradientStop Offset="1" Color="#E3E9EF" />
+                </LinearGradientBrush>
+            </TextBox.Resources>
+            <TextBox.Template>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <Microsoft_Windows_Themes:ListBoxChrome x:Name="Border"
+						Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+						BorderBrush="{StaticResource TextBoxBorder}"
+						BorderThickness="2"
+						SnapsToDevicePixels="true">
+                        <Grid x:Name="root" Margin="-1" >
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0" />
+                            <Popup x:Name="PART_Popup" Margin="0" 
+								AllowsTransparency="true"
+								StaysOpen="True"
+								IsOpen="False"
+								PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" >
+                                <Border x:Name="DropDownBorder" BorderThickness="1" BorderBrush="White" Margin="0" Padding="0"
+									MinWidth="{Binding ActualWidth, ElementName=root}"   >
+                                    <ListBox x:Name="PART_ItemList" Margin="0"
+										HorizontalContentAlignment="Stretch"  
+										VerticalContentAlignment="Stretch"  Background="#5CACEE"  Foreground="Black"
+										KeyboardNavigation.DirectionalNavigation="Cycle" 
+										SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Microsoft_Windows_Themes:ListBoxChrome>
+                </ControlTemplate>
+            </TextBox.Template>
+        </TextBox>
+
+
+        <!--<ComboBox Name="txtLoginName" Margin="0,284,85,0" TabIndex="8" Height="50" FontSize="30"   IsEditable="True" TextInput="txtLoginName_TextInput"  PreviewTextInput="txtLoginName_PreviewTextInput" 
+                  VerticalAlignment="Top"
+                   HorizontalAlignment="Right"
+               localLetter:TouchScreenKeyboard.TouchScreenKeyboard="true"
+                 Width="315" />-->
+
+        <PasswordBox Height="46" TabIndex="9" 
+			FontSize="35"
+			HorizontalAlignment="Left"
+			Margin="439,374,0,0" 
+			Password=""
+			x:Name="txtLoginPwd" 
+			VerticalAlignment="Top" 
+			Width="315"
+			MaxLength="6"
+			localNuber:PopupKeyboard.Placement="Bottom"
+			localNuber:PopupKeyboard.PlacementTarget="{Binding ElementName=txtLoginPwd}"
+			localNuber:PopupKeyboard.HorizontalOffset="315" 
+			localNuber:PopupKeyboard.VerticalOffset="-50" 
+			localNuber:PopupKeyboard.Height="120"
+			localNuber:PopupKeyboard.Width="240"
+			localNuber:PopupKeyboard.IsEnabled="true"
+                     />
+
+        <!--<Image Height="264" HorizontalAlignment="Left" Margin="21,271,0,0" 
+               Name="image1" Stretch="Fill" VerticalAlignment="Top" Width="200"
+               Source="/Hnbc.DSMain;component/Resources/Img/fingerprint.jpg" />-->
+
+        <!--<gifLib:GifImage Height="264" HorizontalAlignment="Left" Margin="21,271,0,0" 
+			VerticalAlignment="Top" Width="200" Source="fingerprint.gif" Stretch="Uniform">
+          
+        </gifLib:GifImage>-->
+        <Image HorizontalAlignment="Left" Height="270" Width="253" Margin="10,293,0,0"  Source="/Hnbc.DSMain;component/Resources/Img/loginUser.png"  VerticalAlignment="Top"  />
+
+
+        <Label Content="" Foreground="Red" FontSize="35" Height="50" HorizontalAlignment="Left" Margin="16,238,0,0" x:Name="labMessage" VerticalAlignment="Top" Width="792" />
+        <ProgressBar x:Name="progressBar" Margin="0,0,0,19" Height="5" VerticalAlignment="Bottom"  SmallChange="0.1" />
+
+        <Grid Margin="0,0,0,0"  Height="240" VerticalAlignment="Top">
+            <Border CornerRadius="0,0,0,0" Margin="0,0,0,0">
+                <Border.Background>
+                    <ImageBrush ImageSource="/Hnbc.DSMain;component/Resources/Img/loginTile.png" />
+                </Border.Background>
+            </Border>
+        </Grid>
+
+
+    </Grid>
+</Window>

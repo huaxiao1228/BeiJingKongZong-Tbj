@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="TestClient.UserControls.SupportUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:CustomControls1="clr-namespace:MultiEventCommand.CustomControls" mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <CustomControls1:MyRichTextBox  SpellCheck.IsEnabled="True" IsReadOnly="True" IsDocumentEnabled="True">
+            <FlowDocument>
+                <Paragraph >
+                    <Bold FontSize="16"  Foreground="Navy">Support The Project:
+                    </Bold>Extended datagrid is a project powered by a dedicated team and an ever growing community, and depends on people volunteering time, code, money, and energy to keep it going. This page will help you if you are interested in supporting the project in any way.
+                </Paragraph>
+                <Paragraph>
+                    <Bold FontSize="14"  Foreground="Navy">
+                    Support
+                    </Bold>
+                    The greatest success a project could ever have is to have a self supported community, where community members help each other out and welcome those new to the project who end up happily helping others out like themselves too.
+                </Paragraph>
+                <Paragraph>
+                    <Bold FontSize="14"  Foreground="Navy">
+                        Report Issue
+                    </Bold>
+                    Please go to this url to add your issues .
+                    <Hyperlink NavigateUri="http://wpfextendeddatagrid.codeplex.com/WorkItem/Create" RequestNavigate="HyperlinkRequestNavigate">Report Issue</Hyperlink>
+                </Paragraph>
+                <Paragraph>
+                    <Bold FontSize="14"  Foreground="Navy">
+                        Discussion
+                    </Bold>
+                    Please go to this url to add your discussion or view others discussions.
+                    <Hyperlink NavigateUri="http://wpfextendeddatagrid.codeplex.com/discussions" RequestNavigate="HyperlinkRequestNavigate">WPF Extended DataGrid Discussions</Hyperlink>
+                </Paragraph>
+                <Paragraph>
+                    <Bold FontSize="14"  Foreground="Navy">
+                        Donate
+                    </Bold>
+                    Please go to this url to donate some money to keep this project alive.
+                    <Hyperlink NavigateUri="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=bhushanpoojary%40gmail%2ecom&amp;lc=US&amp;item_name=WPF%20Extended%20DataGrid&amp;no_note=0&amp;currency_code=USD&amp;bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHostedGuest" RequestNavigate="HyperlinkRequestNavigate">Donate Now</Hyperlink>
+                </Paragraph>
+            </FlowDocument>
+        </CustomControls1:MyRichTextBox>
+        <StackPanel Orientation="Vertical" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"  >
+            <Button Click="ButtonClick" VerticalAlignment="Center" Height="100" Width="200">
+                <Image Source="../Images/btn_donateCC_LG.gif" Cursor="Hand" ></Image>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

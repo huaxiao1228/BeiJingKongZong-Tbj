@@ -1,0 +1,47 @@
+﻿<Window x:Class="Hnbc.DSMain.Views.MachineSet.AddBatchSetting"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AddBatchSetting" ResizeMode="NoResize" Width="600" Height="280" WindowStyle="None"  Background="#c8e5f7" 
+        WindowStartupLocation="CenterScreen"  >
+    <Window.Resources>
+        <ResourceDictionary>
+            <ObjectDataProvider   
+            ObjectInstance="{x:Type Colors}"   
+            MethodName="GetProperties"   
+            x:Key="colorPropertiesOdp" />
+        </ResourceDictionary>
+    </Window.Resources>
+    <GroupBox  Header="溶媒信息"  Margin="0" Padding="0" BorderBrush="Black"  BorderThickness="10" >
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="100"/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal"  Grid.Row="0">
+                <TextBlock Text="批号："        HorizontalAlignment="Left"  FontSize="30" Height="40" Foreground="Black" />
+                <TextBox    Name="txtScheduleID"     HorizontalAlignment="Left"  FontSize="30" Height="40" Width="300"  Foreground="Black" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"  Grid.Row="1">
+                <TextBlock Text="批号名称："        HorizontalAlignment="Left"  FontSize="30" Height="40" Foreground="Black" />
+                <TextBox    Name="txtScheduleName"     HorizontalAlignment="Left"  FontSize="30" Height="40" Width="300"  Foreground="Black" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"  Grid.Row="2">
+                <TextBlock Text="颜色："   HorizontalAlignment="Left"  FontSize="30" Height="40" Foreground="Black" />
+                <ComboBox Name="cboBatchColor" ItemsSource="{Binding Source={StaticResource colorPropertiesOdp}}"  Width="200"    >
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Rectangle Fill="{Binding Name}" Width="80" Height="40"></Rectangle>
+                                <TextBlock Text="{Binding Name}"></TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <Button x:Name="btnSave" Width="170"  HorizontalAlignment="Left" Grid.Row="3" Margin="20 0 0 0"  Foreground="Blue" FontSize="40" Content="保存" Height="60" Click="btnSave_Click"/>
+            <Button x:Name="btnClose" Width="170" HorizontalAlignment="Right" Grid.Row="3" Margin="0 0 20 0"  Foreground="Blue"  FontSize="40" Content="关闭" Height="60" Click="btnClose_Click"/>
+        </Grid>
+    </GroupBox>
+</Window>

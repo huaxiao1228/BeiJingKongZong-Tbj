@@ -1,0 +1,19 @@
+﻿<Window x:Class="MultiEventCommand.Views.SplashScreen" ShowInTaskbar="False" Height="298" BorderBrush="Navy" BorderThickness="1" WindowStartupLocation="CenterScreen" Topmost="False" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="506"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"  
+        xmlns:CustomControls="clr-namespace:MultiEventCommand.CustomControls" Loaded="WindowLoaded" 
+        Title="SplasScreen" WindowStyle="None"  AllowsTransparency="True" ResizeMode="NoResize">
+    <Window.Background>
+        <ImageBrush ImageSource="../Images/splash.JPG" />
+    </Window.Background>
+    <Grid >
+        <Image Height="70" Source="../Images/logo.png"  Margin="0,20,0,206"/>
+        <CustomControls:ReflectionControl HorizontalAlignment="Center" Margin="72,77,74,67" VerticalAlignment="Center">
+            <TextBlock Background="Transparent" FontSize="25" Foreground="#31538C" FontFamily="Microsoft YaHei">贵 重 药 品 管 控 系 统</TextBlock>
+        </CustomControls:ReflectionControl>
+        <TextBlock Foreground="White" HorizontalAlignment="Center" Margin="196,223,262,57" VerticalAlignment="Center">Version:</TextBlock>
+        <TextBlock Foreground="White" HorizontalAlignment="Center" Margin="257,223,198,57" Name="txtVersion" VerticalAlignment="Center" RenderTransformOrigin="0.459,3.812" Width="49">1.0.0.0</TextBlock>
+        <TextBlock Foreground="Green" HorizontalAlignment="Center" Margin="162.5,244,170.5,36" VerticalAlignment="Center">© 深圳市海川物联科技有限公司</TextBlock>
+        <ProgressBar Height="15" HorizontalAlignment="Center" Margin="10,271,10,10" Name="progressBar" Value="{Binding ProgressBarValue}" VerticalAlignment="Center" Width="484" />
+    </Grid>
+</Window>

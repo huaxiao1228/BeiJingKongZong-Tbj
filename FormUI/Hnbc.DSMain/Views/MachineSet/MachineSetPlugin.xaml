@@ -1,0 +1,415 @@
+﻿<UserControl x:Class="Hnbc.DSMain.Views.MachineSetPlugin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+               xmlns:CVT="clr-namespace:Hnbc.DSMain.Common"
+             mc:Ignorable="d" Background="#778899">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="MachineSetButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#4169E1"/>
+            </Style>
+            <Style TargetType="{x:Type TabItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TabItem}">
+                            <Grid>
+                                <Border Name="Border" Background="LightBlue" BorderBrush="White" BorderThickness="1,1,1,1" CornerRadius="1,1,1,1">
+                                    <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Center" ContentSource="Header" Margin="12,2,12,2"/>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#FF3F9CEB" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="False">
+                                    <Setter TargetName="Border" Property="Background" Value="Transparent" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CheckImageStyle1" TargetType="{x:Type CheckBox}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <StackPanel Orientation="Horizontal">
+                                <Border BorderBrush="#3E99DB" Background="Transparent" CornerRadius="3" BorderThickness="2" Width="30" Height="30">
+                                    <Image x:Name="checkImg" Source="/Hnbc.DSMain;component/Resources/crystal/ok.png"  Width="24" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <Image.RenderTransform>
+                                            <TransformGroup>
+                                                <ScaleTransform ScaleX="0" ScaleY="0"/>
+                                                <RotateTransform/>
+                                            </TransformGroup>
+                                        </Image.RenderTransform>
+                                    </Image>
+                                </Border>
+                                <Border Padding="5,0,0,0">
+                                    <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Property=ContentControl.Content}"/>
+                                </Border>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="CheckBox.IsChecked" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX" To="2" From="0" Duration="0:0:0.2" BeginTime="0:0:0"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY" To="2" From="0" Duration="0:0:0.2" BeginTime="0:0:0"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX" To="1.5" From="2" Duration="0:0:0.1" BeginTime="0:0:0.2"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY" To="1.5" From="2" Duration="0:0:0.1" BeginTime="0:0:0.2"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[1].Angle" To="30" From="0" Duration="0:0:0.2" AutoReverse="True" BeginTime="0:0:0"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX" To="2" From="1.5" Duration="0:0:0.1" BeginTime="0:0:0"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY" To="2" From="1.5" Duration="0:0:0.1" BeginTime="0:0:0"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX" To="0" From="2" Duration="0:0:0.2" BeginTime="0:0:0.1"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY" To="0" From="2" Duration="0:0:0.2" BeginTime="0:0:0.1"/>
+                                                <DoubleAnimation Storyboard.TargetName="checkImg" Storyboard.TargetProperty="RenderTransform.Children[1].Angle" To="30" From="0" Duration="0:0:0.1" AutoReverse="True" BeginTime="0:0:0"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <CVT:ButtonConvert x:Key="ButtonConvert"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="73*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <TabControl Grid.ColumnSpan="2">
+            <TabItem    Height="40"   Width="400"   VerticalAlignment="Center"  x:Name="TabItemIny" Margin="1">
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5,5,5,5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/Ordinary.png" Width="40" Height="40"></Image>
+                                    <Label Content="打印参数设置"   FontSize="20" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="刷新" Margin="2,2,120,2" Name="btnRefresh"  VerticalAlignment="Center" HorizontalAlignment="Right"  Height="40" Width="100" Click="btnRefresh_Click" />
+                            <Button Content="新增" Margin="50,2,10,2" Name="btnAdd"  Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Right"  Height="40" Width="100" Click="btnAdd_Click" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected"   Value="True">
+                                <Setter TargetName="PART_Background" Property="Background" Value="RoyalBlue" />
+                                <Setter TargetName="btnRefresh" Property="Background" Value="#FF3F9CEB" />
+                                <Setter TargetName="btnAdd" Property="Background" Value="#FF3F9CEB" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TabItem.Template>
+                <DataGrid Name="dataGridInfo"  Background="#c8e0f7" 
+                          CanUserSortColumns="False"                          
+                           IsReadOnly="True"  HeadersVisibility="Column"
+                          SelectionMode="Single" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1"  >
+                    <DataGrid.Columns >
+                        <DataGridTemplateColumn Header="删除" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button x:Name="btnDelete"   Content="删除" Click="btnDelete_Click" Foreground="Red" FontSize="15"  Width="80"  />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="修改" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button x:Name="btnMit"  Content="参数修改" Click="btnMit_Click" FontSize="15"  Width="80" Foreground="Black"  />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="打印模板" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button x:Name="btnPrintTemplate"  Content="模板设置" FontSize="15" Click="btnPrintTemplate_Click" Width="100" Foreground="Black"  />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="国药准字" Binding="{Binding DrugGYZZ}" MinWidth="120" />
+                        <DataGridTextColumn Header="溶液名称 规格" Binding="{Binding MenstruumDrugSpecName }" MinWidth="300" />
+                        <DataGridTextColumn Header="排序" Binding="{Binding BatchSortNum}" MinWidth="60" />
+
+                        <DataGridTextColumn Header="标识" Binding="{Binding MenstruumDrugID}" MinWidth="100" IsReadOnly="True" />
+                        <DataGridTextColumn Header="感应延时" Binding="{Binding ResponseDelayed}" MinWidth="50" IsReadOnly="True" />
+                        <DataGridTextColumn Header="贴标延时" Binding="{Binding StickLabelDelayed}" MinWidth="50"  IsReadOnly="True"/>
+                        <DataGridTextColumn Header="贴标高度" Binding="{Binding StickLabelHeight}" MinWidth="50"  IsReadOnly="True"/>
+                        <!--下位机左右是反的-->
+                        <DataGridTextColumn Header="宽度设置" Binding="{Binding PrintingLeft }" MinWidth="50"  IsReadOnly="True"/>
+                        <DataGridTextColumn Header="偏移量" Binding="{Binding PrintingRight}" MinWidth="50"  IsReadOnly="True"/>
+                        <DataGridTextColumn Header="旋转角度" Binding="{Binding RotateAngle}" MinWidth="50"  IsReadOnly="True"/>
+                        <DataGridTextColumn Header="药品厂商" Binding="{Binding ProducerName}" MinWidth="100" />
+                        <DataGridTextColumn Header="设备ID" Binding="{Binding MachineNo}" Visibility="Hidden" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem    Height="40"   HorizontalAlignment="Right" Width="400"   VerticalAlignment="Center"  x:Name="TabItemBatchSet" Margin="1">
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5,5,5,5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/Ordinary.png" Width="40" Height="40"></Image>
+                                    <Label Content="溶媒批次设置"   FontSize="20" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="刷新" Margin="2,2,120,2" Name="btnBatchRefresh"  VerticalAlignment="Center" HorizontalAlignment="Right"  Height="40" Width="100" Click="btnBatchRefresh_Click" />
+                            <Button Content="新增" Margin="50,2,10,2" Name="btnBatchAdd"  VerticalAlignment="Center" HorizontalAlignment="Right"  Height="40" Width="100" Click="btnBatchAdd_Click" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected"   Value="True">
+                                <Setter TargetName="PART_Background" Property="Background" Value="RoyalBlue" />
+                                <Setter TargetName="btnBatchRefresh" Property="Background" Value="#FF3F9CEB" />
+                                <Setter TargetName="btnBatchAdd" Property="Background" Value="#FF3F9CEB" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TabItem.Template>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="55*"/>
+                        <ColumnDefinition Width="14*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Name="dgBatchData"  Background="#c8e0f7" 
+                          CanUserSortColumns="False"                          
+                           IsReadOnly="True"  HeadersVisibility="Column"
+                          SelectionMode="Single" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1" Grid.ColumnSpan="2"  >
+                        <DataGrid.Columns >
+                            <DataGridTemplateColumn Header="删除" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button x:Name="btnBatchDelete"   Content="删除" Click="btnBatchDelete_Click" Foreground="Red" FontSize="15"  Width="80"  />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="修改" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button x:Name="btnBatchModity"  Content="修改" Click="btnBatchModity_Click" FontSize="15"  Width="80" Foreground="Black"  />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="批次" Binding="{Binding ScheduleID}" MinWidth="200" />
+                            <DataGridTextColumn Header="批次中文" Binding="{Binding ScheduleName}" MinWidth="200" />
+                            <DataGridTemplateColumn Header="批次颜色" Width="300">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Label Background="{Binding BatchBackColor}" VerticalAlignment="Center" HorizontalAlignment="Center" Content="颜色"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="设备类型ID"   Binding="{Binding MachineID }" MinWidth="200" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem    Height="40"   HorizontalAlignment="Right" Width="300"   VerticalAlignment="Center"  x:Name="TabItemHeight" Margin="1" Visibility="Visible">
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5,5,5,5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/Ordinary.png" Width="40" Height="40"></Image>
+                                    <Label Content="设备其他设置"   FontSize="20" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected"   Value="True">
+                                <Setter TargetName="PART_Background" Property="Background" Value="RoyalBlue" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TabItem.Template>
+                <Grid Background="#c8e0f7">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="375"/>
+                        <RowDefinition Height="150"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50*"/>
+                        <ColumnDefinition Width="50*"/>
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Header="高低设置" Margin="5,5,5,0" >
+                        <Grid Background="White">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30*"/>
+                                <ColumnDefinition Width="70*"/>
+                            </Grid.ColumnDefinitions>
+                            <GroupBox Header="手动调节" >
+                                <StackPanel>
+                                    <Button  x:Name="btnUp" Content="上" Width="100" Height="75" HorizontalAlignment="Left" 
+                Margin="10,10,10,10" VerticalAlignment="Center" Click="btnUp_Click" FontSize="30" Style="{StaticResource MachineSetButtonStyle}"/>
+                                    <Button x:Name="btnStop" Content="停止" Width="100" Height="75" HorizontalAlignment="Left" 
+                VerticalAlignment="Center" Margin="10,10,10,10" FontSize="30" Click="btnStop_Click" Style="{StaticResource MachineSetButtonStyle}"/>
+                                    <Button Grid.Row="1" x:Name="btnDown" Content="下" Width="100" Height="75" HorizontalAlignment="Left" 
+                Margin="10,10,10,10" VerticalAlignment="Center" Click="btnDown_Click" FontSize="30" Style="{StaticResource MachineSetButtonStyle}"/>
+                                </StackPanel>
+                            </GroupBox>
+                            <GroupBox Header="自动调节" Grid.Column="1">
+                                <Grid Background="White">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="200"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <CheckBox  Click="chkThree_Click" Foreground="Black" HorizontalAlignment="Left" Margin="30,30,10,20"   VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkFrist" Height="34" Content="1号位置" FontSize="25" />
+                                        <CheckBox  Click="chkThree_Click" Foreground="Black"  HorizontalAlignment="Left" Margin="30,30,10,20"   VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkSecond" Height="34" Content="2号位置" FontSize="25" />
+                                        <CheckBox Click="chkThree_Click"  Foreground="Black"  HorizontalAlignment="Left" Margin="30,30,10,20"    VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkThree" Height="34" Content="3号位置" FontSize="25" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <Button x:Name="btnSet" Content="设定" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,30" Height="75" Width="100" 
+             FontSize="30" Click="btnSet_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                                        <Button x:Name="btnInput" Content="进入" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,0" Height="75" Width="100" 
+             FontSize="30" Click="btnInput_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                                    </StackPanel>
+                                </Grid>
+                            </GroupBox>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="放入药袋宽度设置">
+                        <Grid Background="White">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30*"/>
+                                <ColumnDefinition Width="40*"/>
+                                <ColumnDefinition Width="30*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Button x:Name="btnLeftLoose" Content="左开" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,30" Height="75" Width="100" 
+             FontSize="30" Click="btnLeftLoose_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                                <Button x:Name="btnLeftTight" Content="左合" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,0" Height="75" Width="100" 
+             FontSize="30" Click="btnLeftTight_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                            </StackPanel>
+                            <Button Grid.Column="1" x:Name="btnTightLooseStop" Content="停止" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,30" Height="75" Width="100" 
+             FontSize="30" Click="btnStop_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                            <StackPanel Grid.Column="2">
+                                <Button x:Name="btnRightLoose" Content="右开" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,30" Height="75" Width="100" 
+             FontSize="30" Click="btnRightLoose_Click" Style="{StaticResource MachineSetButtonStyle}"  />
+                                <Button x:Name="btnRightTight" Content="右合" VerticalAlignment="Center"
+                                    HorizontalAlignment="Center" Margin="10,30,0,0" Height="75" Width="100" 
+             FontSize="30" Click="btnRightTight_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Row="2" Header="打印排序设置" >
+                        <StackPanel Orientation="Horizontal" Background="White">
+                            <CheckBox  Foreground="Black" HorizontalAlignment="Left" Margin="10,0,0,0"   VerticalAlignment="Center"  BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkisPrint" Height="34" Content="打印机缺纸提醒" FontSize="25" />
+
+                            <CheckBox  Click="chkMenstruum_Click" Foreground="Black" HorizontalAlignment="Left" Margin="10,0,0,0"   VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkMainDrug" Height="34" Content="主药" FontSize="25" />
+                            <!--<CheckBox  Click="chkMenstruum_Click" Foreground="Black" HorizontalAlignment="Left" Margin="10,0,0,0"   VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkMenstruum" Height="34" Content="溶媒" FontSize="25" />-->
+                            <CheckBox  Click="chkMenstruum_Click" Foreground="Black" HorizontalAlignment="Left" Margin="20,0,0,0"   VerticalAlignment="Center" BorderBrush="#FF101D1D"  Style="{StaticResource CheckImageStyle1}" x:Name="chkVison" Height="34" Content="启用视觉" FontSize="25" />
+                            <TextBlock Text="溶媒间隔时间：" HorizontalAlignment="Left"  FontSize="25" Height="30" Width="160" Foreground="Black" Margin="15" />
+                            <TextBox Name="txtIntervalTime" FontSize="20" Text="800" Height="33" Width="60" Background="#4169E1"/>
+                            <TextBlock Text="ms" HorizontalAlignment="Left"  FontSize="25" Height="30" Width="50" Foreground="Black" Margin="15" />
+                            <Button x:Name="btnSave" Content="保存" VerticalAlignment="Center"
+                            	HorizontalAlignment="Right" Margin="0,14,10,14" Height="74" Width="100"  
+                            	FontSize="30" Click="btnSave_Click"  Style="{StaticResource MachineSetButtonStyle}" />
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+            <TabItem    Height="40"   Width="400"   VerticalAlignment="Center"  x:Name="TabItemDJH" Margin="1">
+                <TabItem.Template>
+                    <ControlTemplate  TargetType="TabItem">
+                        <Grid>
+                            <Border   BorderThickness="1"  CornerRadius="5,5,5,5" Name="PART_Background" >
+                                <Border.Background>
+                                    <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                        <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                        <GradientStop Offset="0.85" Color="#FF3F9CEB"/>
+                                        <GradientStop Color="#000000"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel  Orientation="Horizontal"  HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Image Source="/Hnbc.Tools.SrtImgResoures;component/Images/Ordinary.png" Width="40" Height="40"></Image>
+                                    <Label Content="单据号解除"   FontSize="20" Foreground="White" VerticalAlignment="Center"></Label>
+                                </StackPanel>
+                            </Border>
+                            <Button Content="刷新" Margin="2,2,120,2" Name="btnRefresh1"  VerticalAlignment="Center" HorizontalAlignment="Right" Click="btnRefresh1_Click" Height="40" Width="100"  />
+                            <!--<Button Content="新增" Margin="50,2,10,2" Name="btnAdd"  Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Right"  Height="40" Width="100" Click="btnAdd_Click" />-->
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected"   Value="True">
+                                <Setter TargetName="PART_Background" Property="Background" Value="RoyalBlue" />
+                                <Setter TargetName="btnRefresh1" Property="Background" Value="#FF3F9CEB" />
+
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </TabItem.Template>
+                <DataGrid Name="dataGridInfoDJH"  Background="#c8e0f7" 
+                          CanUserSortColumns="False"                          
+                           IsReadOnly="True"  HeadersVisibility="Column"
+                          SelectionMode="Single" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1"  >
+                    <DataGrid.Columns >
+                        <DataGridTextColumn Header="单据号" Binding="{Binding DocumentNumber }"    MinWidth="300" />
+                        <DataGridTextColumn Header="药理分类" Binding="{Binding Pharmacology }" MinWidth="350" />
+                        <DataGridTextColumn Header="批次号" Binding="{Binding ScheduleID}" MinWidth="300" />
+                        <DataGridTextColumn Header="状态" Binding="{Binding useStatues}" FontWeight="Bold"   MinWidth="250" IsReadOnly="True" />
+                        <DataGridTemplateColumn Header="修改" MinWidth="280">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button x:Name="btnMit1" CommandParameter="{Binding ElementName=useStatues}"  Content="解除"  Click="btnMit1_Click" FontSize="24"  MinWidth="250" Foreground="Black" Visibility="{Binding Path=useStatues, Converter={StaticResource ButtonConvert}}"   />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

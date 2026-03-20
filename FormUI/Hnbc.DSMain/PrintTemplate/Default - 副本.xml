@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PrintMode Version="1.0">
+<Item Type="Label" Location="12,2" Font="宋体,5.25,0,0,0" Text="许昌市立医院输液单" Color="0,0,0" Size="100,21" Id="label"  />
+<Item Type="Label" Location="19,20" Font="宋体,9,0,0,0" Text="病区名称" Color="0,0,0" Size="100,21" Id="WarkAreaName"  />
+<Item Type="Line" Point1="-6,40" Point2="140,40" Color="0,0,0" Width="8" />
+<Item Type="Label" Location="6,50" Font="宋体,9,0,0,0" Text="床号" Color="0,0,0" Size="65,19" Id="BedNo"  />
+<Item Type="BarCode" Location="156,8" Font="宋体,9,0,0,0" Text="二维码或条码信息" Color="0,0,0" Size="86,73" Id="LabelBarCode"  />
+<Item Type="Label" Location="74,42" Font="宋体,7.5,0,0,0" Text="患者姓名" Color="0,0,0" Size="100,21" Id="PatientName"  />
+<Item Type="Label" Location="109,63" Font="宋体,5.25,0,0,0" Text="患者性别（男，女，未知）" Color="0,0,0" Size="25,15" Id="PatientSex"  />
+<Item Type="Label" Location="75,62" Font="宋体,5.25,0,0,0" Text="患者年龄" Color="0,0,0" Size="37,16" Id="PatientAge"  />
+<Item Type="Label" Location="154,77" Font="宋体,5.25,0,0,0" Text="二维码或条码信息" Color="0,0,0" Size="100,21" Id="LabelBarCode"  />
+<Item Type="Label" Location="248,27" Font="宋体,9,0,0,0" Text="静配输液批次ID" Color="0,0,0" Size="28,19" Id="ScheduleID"  />
+<Item Type="Label" Location="2,74" Font="宋体,5.25,0,0,0" Text="病人ID(唯一主键)" Color="0,0,0" Size="71,15" Id="PatientID"  />
+<Item Type="Label" Location="74,76" Font="宋体,5.25,0,0,0" Text="输液类型:静滴，静推,皮下注射" Color="0,0,0" Size="100,21" Id="DrugSpecies"  />
+<Item Type="Line" Point1="0,90" Point2="337,90" Color="0,0,0" Width="5" />
+<Item Type="Label" Location="14,93" Font="宋体,6.75,0,0,0" Text="药品名称" Color="0,0,0" Size="55,21" Id="label"  />
+<Item Type="Label" Location="157,96" Font="宋体,6.75,0,0,0" Text="规格" Color="0,0,0" Size="42,21" Id="label"  />
+<Item Type="Label" Location="234,94" Font="宋体,6.75,0,0,0" Text="剂量" Color="0,0,0" Size="45,21" Id="label"  />
+<Item Type="Label" Location="282,92" Font="宋体,6.75,0,0,0" Text="数量" Color="0,0,0" Size="40,23" Id="label"  />
+<Item Type="Line" Point1="-2,110" Point2="333,110" Color="0,0,0" Width="4" />
+<Item Type="Label" Location="1,113" Font="宋体,6.75,0,0,0" Text="药品名称" Color="0,0,0" Size="100,21" Id="DrugName"  />
+<Item Type="Label" Location="158,112" Font="宋体,6.75,0,0,0" Text="药品规格" Color="0,0,0" Size="49,22" Id="DrugSpec"  />
+<Item Type="Label" Location="233,114" Font="宋体,6.75,0,0,0" Text="剂量" Color="0,0,0" Size="27,23" Id="Dosage"  />
+<Item Type="Label" Location="284,114" Font="宋体,6.75,0,0,0" Text="数量" Color="0,0,0" Size="34,22" Id="Quality"  />
+<Item Type="Line" Point1="-1,266" Point2="338,266" Color="0,0,0" Width="3" />
+<Item Type="Label" Location="1,251" Font="宋体,5.25,0,0,0" Text="用药时间" Color="0,0,0" Size="101,14" Id="FinishTime"  />
+<Item Type="Label" Location="109,252" Font="宋体,5.25,0,0,0" Text="处方频次" Color="0,0,0" Size="38,14" Id="Frequency"  />
+<Item Type="Label" Location="146,254" Font="宋体,5.25,0,0,0" Text="说明：" Color="0,0,0" Size="41,16" Id="label"  />
+<Item Type="Label" Location="188,253" Font="宋体,5.25,0,0,0" Text="说明" Color="0,0,0" Size="102,18" Id="Remark"  />
+<Item Type="Label" Location="32,267" Font="宋体,5.25,0,0,0" Text="医师ID" Color="0,0,0" Size="33,21" Id="DoctorID"  />
+<Item Type="Label" Location="2,268" Font="宋体,5.25,0,0,0" Text="医生：" Color="0,0,0" Size="27,27" Id="label"  />
+<Item Type="Label" Location="73,269" Font="宋体,5.25,0,0,0" Text="审方：" Color="0,0,0" Size="31,26" Id="label"  />
+<Item Type="Label" Location="104,271" Font="宋体,5.25,0,0,0" Text="审方人" Color="0,0,0" Size="30,27" Id="TrialPersonID"  />
+<Item Type="Label" Location="175,270" Font="宋体,5.25,0,0,0" Text="排药人" Color="0,0,0" Size="40,27" Id="DrugEjectorID"  />
+<Item Type="Label" Location="153,271" Font="宋体,5.25,0,0,0" Text="摆药：" Color="0,0,0" Size="28,24" Id="label"  />
+<Item Type="Label" Location="243,270" Font="宋体,5.25,0,0,0" Text="核对：" Color="0,0,0" Size="29,24" Id="label"  />
+<Item Type="Label" Location="270,271" Font="宋体,5.25,0,0,0" Text="核对人" Color="0,0,0" Size="38,22" Id="DisAdjustID"  />
+<Item Type="Label" Location="32,298" Font="宋体,5.25,0,0,0" Text="配置人（冲配）" Color="0,0,0" Size="41,22" Id="DisConfigID"  />
+<Item Type="Label" Location="103,298" Font="宋体,5.25,0,0,0" Text="复核人" Color="0,0,0" Size="55,23" Id="DisReviewID"  />
+<Item Type="Label" Location="0,298" Font="宋体,5.25,0,0,0" Text="配置：" Color="0,0,0" Size="29,21" Id="label"  />
+<Item Type="Label" Location="76,299" Font="宋体,5.25,0,0,0" Text="复核：" Color="0,0,0" Size="33,23" Id="label"  />
+<Item Type="Label" Location="274,26" Font="宋体,9,0,0,0" Text="批" Color="0,0,0" Size="38,20" Id="label"  />
+<Item Type="Label" Location="253,48" Font="宋体,9,0,0,0" Text="1、长期医嘱、2、临时医嘱默认2" Color="0,0,0" Size="52,24" Id="Standingorder"  />
+<Item Type="Label" Location="255,7" Font="宋体,9,0,0,0" Text="1普通药物,2抗生素,3化疗,4高营养输液（TPN）" Color="0,0,0" Size="29,21" Id="Pharmacology"  />
+</PrintMode>

@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="SLRandar.Device"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <Storyboard x:Name="Storyboard1" RepeatBehavior="Forever">
+            <DoubleAnimation Duration="0:0:1" From="0.3" To="2"   Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Storyboard.TargetName="RectangleRed" />
+            <DoubleAnimation Duration="0:0:1" From="0.3" To="2" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Storyboard.TargetName="RectangleRed" />
+            <DoubleAnimation Duration="0:0:1" From="2" To="0.3"   Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Storyboard.TargetName="Rectangleblue" />
+            <DoubleAnimation Duration="0:0:1" From="2" To="0.3" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Storyboard.TargetName="Rectangleblue" />
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid x:Name="LayoutRoot" >
+        <Rectangle HorizontalAlignment="Left"   VerticalAlignment="Top" Height="16" x:Name="RectangleRed" RadiusX="15" RadiusY="15" Width="15" RenderTransformOrigin="0.5,0.5">
+            <Rectangle.RenderTransform>
+                <CompositeTransform/>
+            </Rectangle.RenderTransform>
+            <Rectangle.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="White" x:Name="gsFirRedColor" Offset="0"/>
+                    <GradientStop Color="#30FFFFFF" x:Name="gsSecRedColor" Offset="0.276"/>
+                    <GradientStop Color="Transparent" Offset="0.582"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle HorizontalAlignment="Left"   VerticalAlignment="Top" Height="16" x:Name="Rectangleblue" RadiusX="15" RadiusY="15" Width="15" RenderTransformOrigin="0.5,0.5">
+            <Rectangle.RenderTransform>
+                <CompositeTransform/>
+            </Rectangle.RenderTransform>
+            <Rectangle.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="White" x:Name="gsFirBlueColor" Offset="0"/>
+                    <GradientStop Color="#30FFFFFF" x:Name="gsSecBlueColor" Offset="0.276"/>
+                    <GradientStop Color="Transparent" Offset="0.582"/>
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+            <ToolTipService.ToolTip>
+                <ToolTip x:Name="devicetip" />
+            </ToolTipService.ToolTip>
+        </Rectangle>
+    </Grid>
+</UserControl>

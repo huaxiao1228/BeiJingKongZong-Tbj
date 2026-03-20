@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="TestClient.UserControls.AutoFilterPlacerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ExtendedGridControl="clr-namespace:ExtendedGrid.ExtendedGridControl;assembly=ExtendedGrid"
+             xmlns:ExtendedColumn="clr-namespace:ExtendedGrid.ExtendedColumn;assembly=ExtendedGrid"
+             xmlns:Controls="clr-namespace:ExtendedGrid.Microsoft.Windows.Controls;assembly=ExtendedGrid"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <!--Attach Default Fluent Control's Theme-->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary.MergedDictionaries>
+           
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <ExtendedGridControl:ExtendedDataGrid x:Name="grid" ItemsSource="{Binding SourceTable}" AutoGenerateColumns="False" HideColumnChooser="True" GroupByControlVisibility="Visible"
+                          CanUserAddRows="False" OnlyTwoWaySorting="True" SearchAutoFilterVisibility="Visible" AutoFilterFontSize="12">
+            <Controls:DataGrid.Columns>
+                <ExtendedColumn:ExtendedDataGridTextColumn Header="Game Name" AllowAutoFilter="True" Width="100"
+                                           Binding="{Binding GameName}" />
+                <ExtendedColumn:ExtendedDataGridTextColumn Header="Creator" AllowAutoFilter="True" Width="100"
+                                           Binding="{Binding Creator}" />
+                <ExtendedColumn:ExtendedDataGridTextColumn Header="Owner" Width="100"
+                                           Binding="{Binding Owner}" AllowAutoFilter="True"/>
+                <ExtendedColumn:ExtendedDataGridTextColumn Header="Publisher" Binding="{Binding Publisher}"
+                                            AllowAutoFilter="False"
+                                           CanUserSort="False" Width="*"/>
+
+            </Controls:DataGrid.Columns>
+            <Controls:DataGrid.GroupStyle>
+              
+            </Controls:DataGrid.GroupStyle>
+        </ExtendedGridControl:ExtendedDataGrid>
+        <!--<ExtendedGridControl:ExtendedDataGrid x:Name="grid"  AutoGenerateColumns="True" HideColumnChooser="True" GroupByControlVisibility="Visible">
+            
+        </ExtendedGridControl:ExtendedDataGrid>-->
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,971 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MS200Service" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://192.168.0.127:800/IMS200Service?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://192.168.0.127:800/IMS200Service?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://192.168.0.127:800/IMS200Service?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Hnbc.Models" />
+      <xsd:import schemaLocation="http://192.168.0.127:800/IMS200Service?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IMS200Service_AddMsAddDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsAddDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsAddDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsAddDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsBreakageDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsBreakageDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsBreakageDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsBreakageDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsDestroyedDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsDestroyedDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsDestroyedDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsDestroyedDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetDrawerByMachineId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDrawerByMachineId" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetDrawerByMachineId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDrawerByMachineIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMsDrawer_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMsDrawer" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMsDrawer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMsDrawerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDrawerQuantity_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDrawerQuantity" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDrawerQuantity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDrawerQuantityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDrawerElectricID_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDrawerElectricID" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDrawerElectricID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDrawerElectricIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMsDrawerGrupByDrugId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMsDrawerGrupByDrugId" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMsDrawerGrupByDrugId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMsDrawerGrupByDrugIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMsPackageList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMsPackageList" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMsPackageList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMsPackageListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddUpDateMsPackage_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddUpDateMsPackage" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddUpDateMsPackage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddUpDateMsPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_DeleteMsPackage_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMsPackage" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_DeleteMsPackage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMsPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_DeleteMsPackageDetaile_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMsPackageDetaile" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_DeleteMsPackageDetaile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMsPackageDetaileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsRecycleDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsRecycleDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsRecycleDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsRecycleDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsReturnDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsReturnDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsReturnDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsReturnDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddPreMsTakingdrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddPreMsTakingdrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddPreMsTakingdrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddPreMsTakingdrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsTakingdrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsTakingdrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsTakingdrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsTakingdrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpretMsTakingDrug_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpretMsTakingDrug" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpretMsTakingDrug_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpretMsTakingDrugResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOrdinaryMsTakingDrugByTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOrdinaryMsTakingDrugByTime" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOrdinaryMsTakingDrugByTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOrdinaryMsTakingDrugByTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDosageUsage_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDosageUsage" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateDosageUsage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDosageUsageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateTakingCreatePrescription_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTakingCreatePrescription" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateTakingCreatePrescription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTakingCreatePrescriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpBackBreak_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpBackBreak" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpBackBreak_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpBackBreakResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListRecycle_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListRecycle" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListRecycle_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListRecycleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpDrugDestroyed_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpDrugDestroyed" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListOpDrugDestroyed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOpDrugDestroyedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListDrugExtract_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDrugExtract" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListDrugExtract_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListDrugExtractResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpDateTakingIsExtract_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpDateTakingIsExtract" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpDateTakingIsExtract_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpDateTakingIsExtractResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDrugALL_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDrugALL" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDrugALL_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDrugALLResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDrugBatchByDrugId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDrugBatchByDrugId" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDrugBatchByDrugId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDrugBatchByDrugIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMSysDrugBatch_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMSysDrugBatch" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMSysDrugBatch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMSysDrugBatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationByTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationByTime" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationByTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationByTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationAlready_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationAlready" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationAlready_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationAlreadyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationNotTaking_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationNotTaking" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysOperationNotTaking_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysOperationNotTakingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpDataMSysOperationOpStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpDataMSysOperationOpStatus" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpDataMSysOperationOpStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpDataMSysOperationOpStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMSysOperation_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMSysOperation" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMSysOperation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMSysOperationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysPatient_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysPatient" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysPatient_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysPatientResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysDeviceZoneByMaType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysDeviceZoneByMaType" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysDeviceZoneByMaType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysDeviceZoneByMaTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysPrescription_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysPrescription" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysPrescription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysPrescriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMSysPrescription_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMSysPrescription" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMSysPrescription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMSysPrescriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysFramUserList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysFramUserList" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysFramUserList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysFramUserListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMenuByUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMenuByUserId" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMenuByUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMenuByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysMachine_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysMachine" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysMachine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysMachineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddSysVideo_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddSysVideo" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddSysVideo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddSysVideoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateSysVideo_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSysVideo" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateSysVideo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSysVideoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysOrganization_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysOrganization" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysOrganization_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysOrganizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetALLSysOrganization_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetALLSysOrganization" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetALLSysOrganization_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetALLSysOrganizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDictionary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDictionary" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetMSysDictionary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSysDictionaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysEmployeeDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysEmployeeDetail" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysEmployeeDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysEmployeeDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsSysEmployeeDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsSysEmployeeDetail" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_AddMsSysEmployeeDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMsSysEmployeeDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMsSysEmployeeDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMsSysEmployeeDetail" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_UpdateMsSysEmployeeDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMsSysEmployeeDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysConfingDictionary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysConfingDictionary" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetSysConfingDictionary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSysConfingDictionaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysDataPermissionByUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysDataPermissionByUserId" />
+  </wsdl:message>
+  <wsdl:message name="IMS200Service_GetListMSysDataPermissionByUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListMSysDataPermissionByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IMS200Service">
+    <wsdl:operation name="AddMsAddDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsAddDrug" message="tns:IMS200Service_AddMsAddDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsAddDrugResponse" message="tns:IMS200Service_AddMsAddDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsBreakageDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsBreakageDrug" message="tns:IMS200Service_AddMsBreakageDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsBreakageDrugResponse" message="tns:IMS200Service_AddMsBreakageDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsDestroyedDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsDestroyedDrug" message="tns:IMS200Service_AddMsDestroyedDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsDestroyedDrugResponse" message="tns:IMS200Service_AddMsDestroyedDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDrawerByMachineId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetDrawerByMachineId" message="tns:IMS200Service_GetDrawerByMachineId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetDrawerByMachineIdResponse" message="tns:IMS200Service_GetDrawerByMachineId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMsDrawer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateMsDrawer" message="tns:IMS200Service_UpdateMsDrawer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateMsDrawerResponse" message="tns:IMS200Service_UpdateMsDrawer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDrawerQuantity">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateDrawerQuantity" message="tns:IMS200Service_UpdateDrawerQuantity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateDrawerQuantityResponse" message="tns:IMS200Service_UpdateDrawerQuantity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDrawerElectricID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateDrawerElectricID" message="tns:IMS200Service_UpdateDrawerElectricID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateDrawerElectricIDResponse" message="tns:IMS200Service_UpdateDrawerElectricID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMsDrawerGrupByDrugId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMsDrawerGrupByDrugId" message="tns:IMS200Service_GetMsDrawerGrupByDrugId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMsDrawerGrupByDrugIdResponse" message="tns:IMS200Service_GetMsDrawerGrupByDrugId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMsPackageList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMsPackageList" message="tns:IMS200Service_GetMsPackageList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMsPackageListResponse" message="tns:IMS200Service_GetMsPackageList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddUpDateMsPackage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddUpDateMsPackage" message="tns:IMS200Service_AddUpDateMsPackage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddUpDateMsPackageResponse" message="tns:IMS200Service_AddUpDateMsPackage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMsPackage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/DeleteMsPackage" message="tns:IMS200Service_DeleteMsPackage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/DeleteMsPackageResponse" message="tns:IMS200Service_DeleteMsPackage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMsPackageDetaile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/DeleteMsPackageDetaile" message="tns:IMS200Service_DeleteMsPackageDetaile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/DeleteMsPackageDetaileResponse" message="tns:IMS200Service_DeleteMsPackageDetaile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsRecycleDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsRecycleDrug" message="tns:IMS200Service_AddMsRecycleDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsRecycleDrugResponse" message="tns:IMS200Service_AddMsRecycleDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsReturnDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsReturnDrug" message="tns:IMS200Service_AddMsReturnDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsReturnDrugResponse" message="tns:IMS200Service_AddMsReturnDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPreMsTakingdrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddPreMsTakingdrug" message="tns:IMS200Service_AddPreMsTakingdrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddPreMsTakingdrugResponse" message="tns:IMS200Service_AddPreMsTakingdrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsTakingdrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsTakingdrug" message="tns:IMS200Service_AddMsTakingdrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsTakingdrugResponse" message="tns:IMS200Service_AddMsTakingdrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpretMsTakingDrug">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListOpretMsTakingDrug" message="tns:IMS200Service_GetListOpretMsTakingDrug_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListOpretMsTakingDrugResponse" message="tns:IMS200Service_GetListOpretMsTakingDrug_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOrdinaryMsTakingDrugByTime">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListOrdinaryMsTakingDrugByTime" message="tns:IMS200Service_GetListOrdinaryMsTakingDrugByTime_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListOrdinaryMsTakingDrugByTimeResponse" message="tns:IMS200Service_GetListOrdinaryMsTakingDrugByTime_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDosageUsage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateDosageUsage" message="tns:IMS200Service_UpdateDosageUsage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateDosageUsageResponse" message="tns:IMS200Service_UpdateDosageUsage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTakingCreatePrescription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateTakingCreatePrescription" message="tns:IMS200Service_UpdateTakingCreatePrescription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateTakingCreatePrescriptionResponse" message="tns:IMS200Service_UpdateTakingCreatePrescription_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpBackBreak">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListOpBackBreak" message="tns:IMS200Service_GetListOpBackBreak_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListOpBackBreakResponse" message="tns:IMS200Service_GetListOpBackBreak_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListRecycle">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListRecycle" message="tns:IMS200Service_GetListRecycle_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListRecycleResponse" message="tns:IMS200Service_GetListRecycle_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpDrugDestroyed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListOpDrugDestroyed" message="tns:IMS200Service_GetListOpDrugDestroyed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListOpDrugDestroyedResponse" message="tns:IMS200Service_GetListOpDrugDestroyed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListDrugExtract">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListDrugExtract" message="tns:IMS200Service_GetListDrugExtract_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListDrugExtractResponse" message="tns:IMS200Service_GetListDrugExtract_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpDateTakingIsExtract">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpDateTakingIsExtract" message="tns:IMS200Service_UpDateTakingIsExtract_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpDateTakingIsExtractResponse" message="tns:IMS200Service_UpDateTakingIsExtract_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDrugALL">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDrugALL" message="tns:IMS200Service_GetMSysDrugALL_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDrugALLResponse" message="tns:IMS200Service_GetMSysDrugALL_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDrugBatchByDrugId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDrugBatchByDrugId" message="tns:IMS200Service_GetMSysDrugBatchByDrugId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDrugBatchByDrugIdResponse" message="tns:IMS200Service_GetMSysDrugBatchByDrugId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMSysDrugBatch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMSysDrugBatch" message="tns:IMS200Service_AddMSysDrugBatch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMSysDrugBatchResponse" message="tns:IMS200Service_AddMSysDrugBatch_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationByTime">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationByTime" message="tns:IMS200Service_GetMSysOperationByTime_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationByTimeResponse" message="tns:IMS200Service_GetMSysOperationByTime_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationAlready">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationAlready" message="tns:IMS200Service_GetMSysOperationAlready_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationAlreadyResponse" message="tns:IMS200Service_GetMSysOperationAlready_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationNotTaking">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationNotTaking" message="tns:IMS200Service_GetMSysOperationNotTaking_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysOperationNotTakingResponse" message="tns:IMS200Service_GetMSysOperationNotTaking_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpDataMSysOperationOpStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpDataMSysOperationOpStatus" message="tns:IMS200Service_UpDataMSysOperationOpStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpDataMSysOperationOpStatusResponse" message="tns:IMS200Service_UpDataMSysOperationOpStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMSysOperation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMSysOperation" message="tns:IMS200Service_AddMSysOperation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMSysOperationResponse" message="tns:IMS200Service_AddMSysOperation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysPatient">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysPatient" message="tns:IMS200Service_GetListMSysPatient_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysPatientResponse" message="tns:IMS200Service_GetListMSysPatient_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysDeviceZoneByMaType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysDeviceZoneByMaType" message="tns:IMS200Service_GetListMSysDeviceZoneByMaType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysDeviceZoneByMaTypeResponse" message="tns:IMS200Service_GetListMSysDeviceZoneByMaType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysPrescription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysPrescription" message="tns:IMS200Service_GetMSysPrescription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysPrescriptionResponse" message="tns:IMS200Service_GetMSysPrescription_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMSysPrescription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateMSysPrescription" message="tns:IMS200Service_UpdateMSysPrescription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateMSysPrescriptionResponse" message="tns:IMS200Service_UpdateMSysPrescription_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSysFramUserList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetSysFramUserList" message="tns:IMS200Service_GetSysFramUserList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetSysFramUserListResponse" message="tns:IMS200Service_GetSysFramUserList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMenuByUserId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMenuByUserId" message="tns:IMS200Service_GetMenuByUserId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMenuByUserIdResponse" message="tns:IMS200Service_GetMenuByUserId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSysMachine">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetSysMachine" message="tns:IMS200Service_GetSysMachine_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetSysMachineResponse" message="tns:IMS200Service_GetSysMachine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddSysVideo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddSysVideo" message="tns:IMS200Service_AddSysVideo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddSysVideoResponse" message="tns:IMS200Service_AddSysVideo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSysVideo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateSysVideo" message="tns:IMS200Service_UpdateSysVideo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateSysVideoResponse" message="tns:IMS200Service_UpdateSysVideo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSysOrganization">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetSysOrganization" message="tns:IMS200Service_GetSysOrganization_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetSysOrganizationResponse" message="tns:IMS200Service_GetSysOrganization_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetALLSysOrganization">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetALLSysOrganization" message="tns:IMS200Service_GetALLSysOrganization_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetALLSysOrganizationResponse" message="tns:IMS200Service_GetALLSysOrganization_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDictionary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDictionary" message="tns:IMS200Service_GetMSysDictionary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetMSysDictionaryResponse" message="tns:IMS200Service_GetMSysDictionary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSysEmployeeDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetSysEmployeeDetail" message="tns:IMS200Service_GetSysEmployeeDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetSysEmployeeDetailResponse" message="tns:IMS200Service_GetSysEmployeeDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMsSysEmployeeDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/AddMsSysEmployeeDetail" message="tns:IMS200Service_AddMsSysEmployeeDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/AddMsSysEmployeeDetailResponse" message="tns:IMS200Service_AddMsSysEmployeeDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMsSysEmployeeDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/UpdateMsSysEmployeeDetail" message="tns:IMS200Service_UpdateMsSysEmployeeDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/UpdateMsSysEmployeeDetailResponse" message="tns:IMS200Service_UpdateMsSysEmployeeDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSysConfingDictionary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetSysConfingDictionary" message="tns:IMS200Service_GetSysConfingDictionary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetSysConfingDictionaryResponse" message="tns:IMS200Service_GetSysConfingDictionary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysDataPermissionByUserId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysDataPermissionByUserId" message="tns:IMS200Service_GetListMSysDataPermissionByUserId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMS200Service/GetListMSysDataPermissionByUserIdResponse" message="tns:IMS200Service_GetListMSysDataPermissionByUserId_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IMS200Service" type="tns:IMS200Service">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AddMsAddDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsAddDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsBreakageDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsBreakageDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsDestroyedDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsDestroyedDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDrawerByMachineId">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetDrawerByMachineId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMsDrawer">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateMsDrawer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDrawerQuantity">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateDrawerQuantity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDrawerElectricID">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateDrawerElectricID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMsDrawerGrupByDrugId">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMsDrawerGrupByDrugId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMsPackageList">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMsPackageList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddUpDateMsPackage">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddUpDateMsPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMsPackage">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/DeleteMsPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMsPackageDetaile">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/DeleteMsPackageDetaile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsRecycleDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsRecycleDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsReturnDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsReturnDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPreMsTakingdrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddPreMsTakingdrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsTakingdrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsTakingdrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpretMsTakingDrug">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListOpretMsTakingDrug" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOrdinaryMsTakingDrugByTime">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListOrdinaryMsTakingDrugByTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDosageUsage">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateDosageUsage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTakingCreatePrescription">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateTakingCreatePrescription" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpBackBreak">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListOpBackBreak" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListRecycle">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListRecycle" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOpDrugDestroyed">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListOpDrugDestroyed" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListDrugExtract">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListDrugExtract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpDateTakingIsExtract">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpDateTakingIsExtract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDrugALL">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysDrugALL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDrugBatchByDrugId">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysDrugBatchByDrugId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMSysDrugBatch">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMSysDrugBatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationByTime">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysOperationByTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationAlready">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysOperationAlready" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysOperationNotTaking">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysOperationNotTaking" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpDataMSysOperationOpStatus">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpDataMSysOperationOpStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMSysOperation">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMSysOperation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysPatient">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListMSysPatient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysDeviceZoneByMaType">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListMSysDeviceZoneByMaType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysPrescription">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysPrescription" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMSysPrescription">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateMSysPrescription" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSysFramUserList">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetSysFramUserList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMenuByUserId">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMenuByUserId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSysMachine">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetSysMachine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddSysVideo">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddSysVideo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSysVideo">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateSysVideo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSysOrganization">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetSysOrganization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetALLSysOrganization">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetALLSysOrganization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSysDictionary">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetMSysDictionary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSysEmployeeDetail">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetSysEmployeeDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddMsSysEmployeeDetail">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/AddMsSysEmployeeDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMsSysEmployeeDetail">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/UpdateMsSysEmployeeDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSysConfingDictionary">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetSysConfingDictionary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListMSysDataPermissionByUserId">
+      <soap:operation soapAction="http://tempuri.org/IMS200Service/GetListMSysDataPermissionByUserId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MS200Service">
+    <wsdl:port name="BasicHttpBinding_IMS200Service" binding="tns:BasicHttpBinding_IMS200Service">
+      <soap:address location="http://192.168.0.127:800/IMS200Service" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

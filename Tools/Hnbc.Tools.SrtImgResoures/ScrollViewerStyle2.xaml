@@ -1,0 +1,163 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <SolidColorBrush x:Key="NormalColor">#b9d7f1</SolidColorBrush>
+    <SolidColorBrush x:Key="HighlightColor">#72aee0</SolidColorBrush>
+    <SolidColorBrush x:Key="PressedColor">#72aee0</SolidColorBrush>
+    <SolidColorBrush x:Key="BorderColor">#00ffffff</SolidColorBrush>
+    <SolidColorBrush x:Key="BackColor">#e3f1fe</SolidColorBrush>
+    <SolidColorBrush x:Key="ButtonBgColor">#eeffffff</SolidColorBrush>
+    <SolidColorBrush x:Key="ButtonSignColor">#276ab0</SolidColorBrush>
+    <Style x:Key="stBorder" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{StaticResource NormalColor}" />
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style x:Key="stBackBorder" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{StaticResource BackColor}" />
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style x:Key="stRepeatBtn" TargetType="RepeatButton">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Name="bd" Style="{StaticResource stBorder}">
+                        <Path
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Data="{Binding Path=Content, RelativeSource={RelativeSource TemplatedParent}}"
+                            Fill="{StaticResource ButtonSignColor}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource HighlightColor}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="true">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource PressedColor}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="stScrollBtn" TargetType="RepeatButton">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="IsTabStop" Value="false" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="stThumb" TargetType="{x:Type Thumb}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="IsTabStop" Value="false" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Name="bd" Style="{StaticResource stBorder}" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDragging" Value="true">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource PressedColor}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="true">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource HighlightColor}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <ControlTemplate x:Key="VerticalScrollBar" TargetType="{x:Type ScrollBar}">
+        <Border Style="{StaticResource stBackBorder}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition MaxHeight="40" />
+                    <RowDefinition MaxHeight="40" />
+                </Grid.RowDefinitions>
+                <Border Grid.RowSpan="3" CornerRadius="2" />
+                <RepeatButton
+                    Grid.Row="1"
+                    Height="40"
+                    Background="{StaticResource ButtonBgColor}"
+                    Command="ScrollBar.LineUpCommand"
+                    Content="M 0 14 L 28 14 L 14 0 Z"
+                    Style="{StaticResource stRepeatBtn}" />
+                <Track
+                    Name="PART_Track"
+                    Grid.Row="0"
+                    IsDirectionReversed="true">
+                    <Track.DecreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource stScrollBtn}" />
+                    </Track.DecreaseRepeatButton>
+                    <Track.Thumb>
+                        <Thumb Margin="1,0,1,0" Style="{StaticResource stThumb}" />
+                    </Track.Thumb>
+                    <Track.IncreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource stScrollBtn}" />
+                    </Track.IncreaseRepeatButton>
+                </Track>
+                <RepeatButton
+                    Grid.Row="3"
+                    Height="40"
+                    Command="ScrollBar.LineDownCommand"
+                    Content="M 0 0 L 14 14 L 28 0 Z"
+                    Style="{StaticResource stRepeatBtn}" />
+            </Grid>
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="HorizontalScrollBar" TargetType="{x:Type ScrollBar}">
+        <Border Style="{StaticResource stBackBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition MaxWidth="40" />
+                    <ColumnDefinition MaxWidth="40" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="3" CornerRadius="2" />
+                <RepeatButton
+                    Grid.Column="1"
+                    Width="40"
+                    Command="ScrollBar.LineLeftCommand"
+                    Content="M 14 0 L 0 14 L 14 28 Z"
+                    Style="{StaticResource stRepeatBtn}" />
+                <Track
+                    Name="PART_Track"
+                    Grid.Column="0"
+                    IsDirectionReversed="False">
+                    <Track.DecreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageLeftCommand" Style="{StaticResource stScrollBtn}" />
+                    </Track.DecreaseRepeatButton>
+                    <Track.Thumb>
+                        <Thumb Margin="0,1,0,1" Style="{StaticResource stThumb}" />
+                    </Track.Thumb>
+                    <Track.IncreaseRepeatButton>
+                        <RepeatButton Command="ScrollBar.PageRightCommand" Style="{StaticResource stScrollBtn}" />
+                    </Track.IncreaseRepeatButton>
+                </Track>
+                <RepeatButton
+                    Grid.Column="2"
+                    Width="40"
+                    Command="ScrollBar.LineRightCommand"
+                    Content="M 0 0 L 14 14 L 0 28 Z"
+                    Style="{StaticResource stRepeatBtn}" />
+            </Grid>
+        </Border>
+    </ControlTemplate>
+</ResourceDictionary>

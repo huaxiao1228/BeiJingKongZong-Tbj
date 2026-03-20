@@ -1,0 +1,144 @@
+﻿<UserControl x:Class="Hnbc.DSMain.Views.UserSetPlugin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" 
+             xmlns:CVT="clr-namespace:Hnbc.DSMain.Common"
+              FontSize="20" Height="807"  Width="1423"  >
+    <!--样式资源文件-->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/WrapScrollViewerStyle.xaml" />
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.Resources>
+            <CVT:ConverterRegisterFinger  x:Key="ConverterRegisterFinger" />
+            <!--<CVT:SexConverter  x:Key="sexConverter" />-->
+
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition  Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="70"></RowDefinition>
+            <RowDefinition Height="*" ></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <!-- 第一行 导航栏（左边导航，右边为提示信息位置）-->
+
+        <ToolBar Grid.Row="0" Height="50" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+            <Label Content="搜索条件" >
+                <Label.ContentTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="0" CornerRadius="2,2,2,2" >
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                    <GradientStop Offset="1" Color="#FFFFFFFF"/>
+                                    <GradientStop Offset="0.85" Color="#92FFFFFF"/>
+                                    <GradientStop Offset="0" Color="#00000000"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Label Content="搜索条件"  FontSize="20" Foreground="White" VerticalAlignment="Center"></Label>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </Label.ContentTemplate>
+            </Label>
+            <!--搜索条件输入框-->
+            <!--<TextBox Name="txtSelectUser"  Height="50" Width="300" TextChanged="txtSelectUser_TextChanged" HorizontalAlignment="Center"  VerticalAlignment="Center"  HorizontalContentAlignment="Left"
+                     VerticalContentAlignment="Center" FontSize="26" ></TextBox>-->
+            <xctk:WatermarkTextBox TextWrapping="Wrap" ToolTip="WerTing" Watermark="请输入姓名\用户名"  Name="txtSelectUser" FontSize="20"  ForceCursor="True"  Foreground="White" Width="398"   Margin="3" Padding="1" TextChanged="txtSelectUser_TextChanged"/>
+
+        </ToolBar>
+        <!--<Button  Margin="0,0,20,0" Content="刷新摄像头" FontSize="25" Height="45"  x:Name="BtnCancle"  Foreground="#0c2782"  HorizontalAlignment="Right" VerticalAlignment="Center" Width="141" Click="BtnCancle_Click" />-->
+
+        <!--数据列表-->
+        <DataGrid Name="dataGrid"  Grid.Row="1"  HeadersVisibility="Column"
+                          HorizontalAlignment="Stretch" 
+                          VerticalAlignment="Stretch"                          
+                           IsReadOnly="True" 
+                          SelectionMode="Single" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"                                       
+                          CanUserReorderColumns="True" CanUserAddRows="False"
+                          AutoGenerateColumns="False" 
+                          HorizontalGridLinesBrush="#FF2494C7"
+                          VerticalGridLinesBrush="#FF1898D1" 
+                            Background="#c8e0f7"
+                  SelectedCellsChanged="dataGrid_SelectedCellsChanged" Grid.RowSpan="2">
+            <DataGrid.Columns>
+                <!--<DataGridTemplateColumn Header="操作1" MinWidth="80"    >
+                    <DataGridTemplateColumn.CellTemplate >
+                        <DataTemplate>
+                            <Button x:Name="btnRegFinger1"  Width="70" VerticalAlignment="Center"  Content="{Binding Path=SgFingerPrint1, Converter={StaticResource ConverterRegisterFinger}}" Background="Chartreuse"  Focusable="False"  Click="btnRegFinger1_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="操作2" MinWidth="80" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnRegFinger2" Width="70" HorizontalAlignment="Center"  VerticalAlignment="Center" Content="{Binding Path=SgFingerPrint2, Converter={StaticResource ConverterRegisterFinger}}" Background="Chartreuse"  Focusable="False"  Click="btnRegFinger2_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="操作3" MinWidth="80" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnRegFinger3" Width="70"  VerticalAlignment="Center" Content="{Binding Path=SgFingerPrint3, Converter={StaticResource ConverterRegisterFinger}}" Background="Chartreuse"  Focusable="False" Click="btnRegFinger3_Click" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>-->
+
+                <DataGridTemplateColumn x:Name="faceidinfo" Header="人脸" MinWidth="80" Visibility="Hidden">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnFaceInfo" Width="70"  VerticalAlignment="Center" Content="{Binding Path=FaceInfo, Converter={StaticResource ConverterRegisterFinger}}" Background="Chartreuse"  Focusable="False" Click="btnFaceInfo_Click" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="姓名" Binding="{Binding EmployeeName}"    Width="150"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="工号" Binding="{Binding EmployeeID}"    Width="150"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="登录名" Binding="{Binding LoginName}" Width="150" IsReadOnly="True" />
+                <DataGridTextColumn Header="年龄" Binding="{Binding Age}"  Width="80" IsReadOnly="True"/>
+                <!--<DataGridTextColumn Header="性别" Binding="{Binding Path=Sex, Converter={StaticResource sexConverter}}" Width="80" IsReadOnly="True"/>-->
+                <!--<DataGridTextColumn Header="手机" Binding="{Binding Phone}"    Width="180"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="邮箱" Binding="{Binding Email}"    Width="180"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="电话" Binding="{Binding Tel}"    Width="150"  IsReadOnly="True"/>-->
+                <!--<DataGridTextColumn Header="部门" Binding="{Binding OrganizationId}"    Width="200"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="职务头衔" Binding="{Binding JobTitle}"    Width="200"  IsReadOnly="True"/>-->
+                <!--<DataGridTextColumn Header="指纹数据1(测试用)" Binding="{Binding SgFingerPrint1}"    Width="200"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="指纹数据2(测试用)" Binding="{Binding SgFingerPrint2}"    Width="200"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="指纹数据3(测试用)" Binding="{Binding SgFingerPrint3}"    Width="200"  IsReadOnly="True"/>-->
+                <DataGridTemplateColumn Header="添加账号" MinWidth="100" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnAddAcc" Width="100"  VerticalAlignment="Center" Content="添加账号" Background="Chartreuse"  Focusable="False" Click="btnAddAcc_Click" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="角色权限" MinWidth="100" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnEditRole" Width="100"  VerticalAlignment="Center" Content="角色权限" Background="Chartreuse"  Focusable="False" Click="btnEditRole_Click" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="删除" MinWidth="80" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnRemove" Width="70" Background="Red"  VerticalAlignment="Center"  Content="删除"   Focusable="False" Click="btnRemove_Click" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</UserControl>
+

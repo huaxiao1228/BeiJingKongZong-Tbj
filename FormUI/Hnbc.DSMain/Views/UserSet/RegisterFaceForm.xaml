@@ -1,0 +1,58 @@
+﻿<Window x:Class="Hnbc.DSMain.Views.RegisterFaceForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Icon="/Hnbc.DSMain;component/logo.ico" 
+        Title="指纹设置" 
+        Height="700"  Width="900" 
+        ResizeMode="NoResize" WindowStyle="None" Foreground="White"
+        WindowStartupLocation="CenterScreen" WindowState="Normal" >
+
+
+    <Border BorderBrush="Blue" BorderThickness="1" CornerRadius="1"  >
+        <Grid MouseLeftButtonDown="Grid_MouseLeftButtonDown"  >
+            <Grid.Background>
+                <ImageBrush ImageSource="/Hnbc.DSMain;component/Resources/Img/mainBackground.png" />
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition Height="80"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Border  Background="Black" Panel.ZIndex="1">
+                <Image Name="video" Stretch="Fill" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+            </Border>
+            <Grid Grid.Column="1" Panel.ZIndex="9">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80"></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition Height="80"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="150"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid  Background="Gray"   Opacity="0.5" Grid.Row="0" Grid.ColumnSpan="3">
+                    <Label Content="人脸需要正对方框内" Foreground="GreenYellow" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="30"></Label>
+                </Grid>
+                <Grid  Background="Gray"   Opacity="0.5" Grid.Row="2" Grid.ColumnSpan="3"></Grid>
+                <Grid  Background="Gray"   Opacity="0.5"  Grid.Row="1"  Grid.Column="0" ></Grid>
+                <Grid  Background="Gray"   Opacity="0.5"  Grid.Row="1"  Grid.Column="2" ></Grid>
+                <Border Grid.Row="1" Grid.Column="1"  BorderBrush="Green" BorderThickness="2"></Border>
+            </Grid>
+
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <!--<Button Content="注册" Grid.Column="0" FontSize="35"  Height="59"   HorizontalAlignment="Center"   Name="BtnRegister" VerticalAlignment="Center" Width="166" Click="BtnRegister_Click" />-->
+                <Button Content="关闭" Grid.Column="1" FontSize="35" Height="59"   HorizontalAlignment="Center"   Name="BtnCancle" VerticalAlignment="Center" Width="166" Click="BtnCancle_Click" />
+                <Button Content="登记" Grid.Column="0" FontSize="35"  Height="59"   HorizontalAlignment="Center"   Name="BtnReg" VerticalAlignment="Center" Width="166" Click="BtnReg_Click"/>
+
+            </Grid>
+
+        </Grid>
+    </Border>
+</Window>

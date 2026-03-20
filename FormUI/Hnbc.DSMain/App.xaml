@@ -1,0 +1,337 @@
+﻿<Application
+    x:Class="Hnbc.DSMain.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Custom="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:System="clr-namespace:System;assembly=mscorlib"
+    xmlns:shared="http://metro.mahapps.com/winfx/xaml/shared"
+    StartupUri="MainView.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/BaseOlive.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/BaseTheme.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro.Resources;component/Icons.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/FlatSlider.xaml" />
+                <!--<ResourceDictionary Source="./Themes/crystal/base.xaml"/>-->
+            </ResourceDictionary.MergedDictionaries>
+            <System:Double x:Key="MetroScrollBarHeight">45</System:Double>
+            <System:Double x:Key="MetroScrollBarWidth">45</System:Double>
+            <System:Double x:Key="HorizontalScrollBarRepeatButtonWidth">47</System:Double>
+            <System:Double x:Key="VerticalScrollBarRepeatButtonHeight">47</System:Double>
+            <!--  登录窗体按钮样式  -->
+            <Style x:Key="buttonStyleLogin" TargetType="Button">
+                <Setter Property="Background" Value="#ff41C7FF" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                Name="bder"
+                                Background="#63B8FF"
+                                BorderBrush="Blue"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                                <ContentPresenter
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding ContentControl.Content}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="#ADADAD" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="bder" Property="CornerRadius" Value="11" />
+                                    <Setter TargetName="bder" Property="BorderThickness" Value="3" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="CheckBox">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="30"
+                                    Height="30"
+                                    Background="Transparent"
+                                    BorderBrush="#0C202C"
+                                    BorderThickness="2"
+                                    ClipToBounds="False"
+                                    CornerRadius="3">
+                                    <Image
+                                        x:Name="checkImg"
+                                        Width="24"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        RenderTransformOrigin="0.5,0.5"
+                                        Source="/Hnbc.DSMain;component/Resources/crystal/ok.png">
+                                        <Image.RenderTransform>
+                                            <TransformGroup>
+                                                <ScaleTransform ScaleX="0" ScaleY="0" />
+                                                <RotateTransform Angle="0" />
+                                            </TransformGroup>
+                                        </Image.RenderTransform>
+                                    </Image>
+                                </Border>
+                                <Border Padding="5,0,0,0">
+                                    <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Property=ContentControl.Content}" />
+                                </Border>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="CheckBox.IsChecked" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                    From="0"
+                                                    To="2"
+                                                    Duration="0:0:0.2" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                    From="0"
+                                                    To="2"
+                                                    Duration="0:0:0.2" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.2"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                    From="2"
+                                                    To="1.5"
+                                                    Duration="0:0:0.1" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.2"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                    From="2"
+                                                    To="1.5"
+                                                    Duration="0:0:0.1" />
+                                                <DoubleAnimation
+                                                    AutoReverse="True"
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[1].Angle"
+                                                    From="0"
+                                                    To="30"
+                                                    Duration="0:0:0.2" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                    From="1.5"
+                                                    To="2"
+                                                    Duration="0:0:0.1" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                    From="1.5"
+                                                    To="2"
+                                                    Duration="0:0:0.1" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.1"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleX"
+                                                    From="2"
+                                                    To="0"
+                                                    Duration="0:0:0.2" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.1"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[0].ScaleY"
+                                                    From="2"
+                                                    To="0"
+                                                    Duration="0:0:0.2" />
+                                                <DoubleAnimation
+                                                    AutoReverse="True"
+                                                    BeginTime="0:0:0"
+                                                    Storyboard.TargetName="checkImg"
+                                                    Storyboard.TargetProperty="RenderTransform.Children[1].Angle"
+                                                    From="0"
+                                                    To="30"
+                                                    Duration="0:0:0.1" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="TabControlStyle" TargetType="{x:Type TabControl}">
+                <Setter Property="Foreground" Value="Red" />
+                <Setter Property="Background" Value="SkyBlue" />
+                <Setter Property="BorderBrush" Value="Gray" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="MinWidth" Value="10" />
+                <Setter Property="MinHeight" Value="10" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TabControl}">
+                            <Grid
+                                ClipToBounds="True"
+                                KeyboardNavigation.TabNavigation="Local"
+                                SnapsToDevicePixels="True">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="ColumnDefinition0" />
+                                    <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition x:Name="RowDefinition0" Height="Auto" />
+                                    <RowDefinition x:Name="RowDefinition1" Height="*" />
+                                </Grid.RowDefinitions>
+                                <TabPanel
+                                    x:Name="HeaderPanel"
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Margin="0"
+                                    HorizontalAlignment="Center"
+                                    Panel.ZIndex="1"
+                                    Background="Red"
+                                    IsItemsHost="True"
+                                    KeyboardNavigation.TabIndex="1" />
+                                <Grid
+                                    x:Name="ContentPanel"
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    KeyboardNavigation.DirectionalNavigation="Contained"
+                                    KeyboardNavigation.TabIndex="2"
+                                    KeyboardNavigation.TabNavigation="Local">
+                                    <Border BorderBrush="White" BorderThickness="1,1,1,1">
+                                        <ContentPresenter
+                                            x:Name="PART_SelectedContentHost"
+                                            Margin="2"
+                                            Content="{TemplateBinding SelectedContent}"
+                                            ContentSource="SelectedContent"
+                                            ContentStringFormat="{TemplateBinding SelectedContentStringFormat}"
+                                            ContentTemplate="{TemplateBinding SelectedContentTemplate}"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="TabStripPlacement" Value="Bottom">
+                                    <Setter TargetName="HeaderPanel" Property="Grid.Row" Value="1" />
+                                    <Setter TargetName="ContentPanel" Property="Grid.Row" Value="0" />
+                                    <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+                                    <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
+                                    <Setter TargetName="HeaderPanel" Property="Margin" Value="0" />
+                                </Trigger>
+                                <Trigger Property="TabStripPlacement" Value="Left">
+                                    <Setter TargetName="HeaderPanel" Property="Grid.Row" Value="0" />
+                                    <Setter TargetName="ContentPanel" Property="Grid.Row" Value="0" />
+                                    <Setter TargetName="HeaderPanel" Property="Grid.Column" Value="0" />
+                                    <Setter TargetName="ContentPanel" Property="Grid.Column" Value="1" />
+                                    <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
+                                    <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
+                                    <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+                                    <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+                                    <Setter TargetName="HeaderPanel" Property="Margin" Value="0" />
+                                </Trigger>
+                                <Trigger Property="TabStripPlacement" Value="Right">
+                                    <Setter TargetName="HeaderPanel" Property="Grid.Row" Value="0" />
+                                    <Setter TargetName="ContentPanel" Property="Grid.Row" Value="0" />
+                                    <Setter TargetName="HeaderPanel" Property="Grid.Column" Value="1" />
+                                    <Setter TargetName="ContentPanel" Property="Grid.Column" Value="0" />
+                                    <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
+                                    <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
+                                    <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+                                    <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+                                    <Setter TargetName="HeaderPanel" Property="Margin" Value="0" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <!--<Setter TargetName="Border" Property="Background" Value="#FF3F9CEB" />-->
+                                    <Setter TargetName="HeaderPanel" Property="Background" Value="Yellow" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="False">
+                                    <Setter TargetName="HeaderPanel" Property="Background" Value="Transparent" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="IAddCountNumSytle" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Background" Value="{x:Null}" />
+                <Setter Property="BorderBrush" Value="{x:Null}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{x:Null}" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="ToolTip" Value="停止" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Image x:Name="image" Source="/Hnbc.DSMain;component/Resources/crystal/addCount.png" />
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="image" Property="Margin" Value="2" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="#ADADAD" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="IPlanCountNumSytle" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Background" Value="{x:Null}" />
+                <Setter Property="BorderBrush" Value="{x:Null}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{x:Null}" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="ToolTip" Value="停止" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Image x:Name="image" Source="/Hnbc.DSMain;component/Resources/crystal/planCount.png" />
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="image" Property="Margin" Value="2" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="#ADADAD" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

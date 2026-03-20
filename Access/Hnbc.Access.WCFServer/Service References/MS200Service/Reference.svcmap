@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="797675a1-f364-4c64-9022-e8997fee392a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://192.168.0.127:800/IMS200Service" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="MS200Service.wsdl" MetadataType="Wsdl" ID="f01c0aff-edc8-4d53-90e2-86943fc73b51" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?wsdl" />
+    <MetadataFile FileName="IMS200Service.xsd" MetadataType="Schema" ID="a811281d-d5a1-41a8-841e-585d1c159983" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?xsd=xsd2" />
+    <MetadataFile FileName="IMS200Service1.xsd" MetadataType="Schema" ID="ef244d61-6375-4e2b-9f0a-d101967ef086" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?xsd=xsd1" />
+    <MetadataFile FileName="IMS200Service.disco" MetadataType="Disco" ID="b16bd6be-86a7-4ac9-ba71-7b5778bdc44f" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?disco" />
+    <MetadataFile FileName="IMS200Service2.xsd" MetadataType="Schema" ID="db42d555-bb54-473c-abc8-ef34bbfe293c" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?xsd=xsd3" />
+    <MetadataFile FileName="IMS200Service3.xsd" MetadataType="Schema" ID="892829da-d967-45ae-a657-fb8834df85e9" SourceId="1" SourceUrl="http://192.168.0.127:800/IMS200Service?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

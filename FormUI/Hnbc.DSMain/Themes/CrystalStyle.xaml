@@ -1,0 +1,12 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:Controls="http://metro.mahapps.com/winfx/xaml/controls">
+    <!--尺寸控制-->
+    <sys:Double x:Key="TextBoxWidth">180</sys:Double>
+    <sys:Double x:Key="TextBoxHeight">26</sys:Double>
+    <sys:Double x:Key="TitleWidth">80</sys:Double>
+    <sys:Double x:Key="TitleHeight">30</sys:Double>
+    <sys:Double x:Key="ButtonIcoHeight">35</sys:Double>
+    <sys:Double x:Key="ButtonIcoWidth">35</sys:Double>
+</ResourceDictionary>

@@ -1,0 +1,18 @@
+﻿<Window x:Class="Hnbc.DSMain.ConfirmForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="系统提示" Height="200"  Width="520"   ResizeMode="NoResize"  Background="WhiteSmoke"  ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen" WindowState="Normal"   >
+    <Grid>
+        <Grid Margin="0,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Label Content="正在贴签中，如果解除可能会造成重贴情况，是否确认解除?" Name="lblMsg"  FontWeight="Bold" FontSize="18"  Foreground="Black" Margin="9,22,10,102"  />
+
+            <Button Content="是" FontSize="18" Height="42"  Foreground="Black"   HorizontalAlignment="Center"  x:Name="BtnOk" VerticalAlignment="Center" Width="86" Click="BtnOk_Click" Margin="123,102,305,27"    />
+            <Button Content="否" FontSize="18" Height="42"  Foreground="Black"   HorizontalAlignment="Center"  x:Name="BtnNo" VerticalAlignment="Center" Width="86" Click="BtnNo_Click" Margin="273,102,155,27"    />
+
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,98 @@
+﻿<Window x:Class="Hnbc.DSMain.Views.MachineSet.AddMachineSet"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AddMachineSet" Height="780" Width="600"  ResizeMode="NoResize" WindowStyle="None" Foreground="White"
+        WindowStartupLocation="CenterScreen" >
+    <Window.Resources> 
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55" />
+            <RowDefinition Height="300" />
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="300" />
+        </Grid.ColumnDefinitions>
+        <TextBox  Name="txtSelect" FontSize="20" ForceCursor="True"  Foreground="Black"  TextChanged="txtSelect_TextChanged"    Margin="3,3,3,3" Padding="1" Grid.ColumnSpan="2"   />
+        <DataGrid x:Name="dataGridInfo"  Grid.Row="1" Grid.ColumnSpan="2"
+			HorizontalAlignment="Stretch" 
+			                                      CanUserSortColumns="False"
+VerticalAlignment="Stretch"                          
+			IsReadOnly="True"  HeadersVisibility="Column"
+			SelectionMode="Single" 
+			ScrollViewer.VerticalScrollBarVisibility="Auto" 
+			ScrollViewer.HorizontalScrollBarVisibility="Auto"                                       
+			CanUserReorderColumns="True" CanUserAddRows="False"
+			AutoGenerateColumns="False" 
+			HorizontalGridLinesBrush="#FF2494C7"
+			VerticalGridLinesBrush="#FF1898D1" 
+			SelectedCellsChanged="dataGridInfo_SelectedCellsChanged">
+            <DataGrid.Columns >
+                <DataGridTextColumn Header="药品名称" Binding="{Binding DrugName}" MinWidth="300" FontSize="18"/>
+                <DataGridTextColumn Header="规格" Binding="{Binding DrugSPEC}" MinWidth="150" IsReadOnly="True" />
+                <DataGridTextColumn Header="生产厂家" Binding="{Binding ProducerName}" MinWidth="500"  IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="溶液名称" Grid.Row="2" Grid.Column="0" Margin="10,0,0,0" HorizontalAlignment="Left"  FontSize="18" Height="23"
+                   Foreground="White"  />
+        <TextBox x:Name="txtDrugName" IsReadOnly="True"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"   FontSize="18"  Height="35" 
+                 VerticalAlignment="Center"         Foreground="White" Margin="126,8,10,8" />
+        <TextBlock Text="药品规格" Grid.Row="3" Grid.Column="0" Margin="10,0,0,0" 
+                   HorizontalAlignment="Left"  FontSize="18" Height="23"
+                   Foreground="White" />
+        <TextBox x:Name="txtDrugSpec"  IsReadOnly="True" Grid.Row="3" Grid.Column="0"    FontSize="18"  Height="35" 
+                 VerticalAlignment="Top"               Foreground="White" Margin="126,8,10,0" />
+        <TextBlock Text="厂商" Grid.Row="3" Grid.Column="1" Margin="10,14,0,14" HorizontalAlignment="Left"
+                   FontSize="18" Height="23"
+                   Foreground="White" />
+        <TextBox x:Name="txtProducerName"  IsReadOnly="True" Grid.Row="3" Grid.Column="1"   FontSize="18"  Height="35" 
+                 VerticalAlignment="Center"     Foreground="White" Margin="126,6,10,10" />
+        <TextBlock Text="感应延时" Grid.Row="4" Grid.Column="0"  HorizontalAlignment="Left"  FontSize="18" Height="23"
+                   Foreground="White" Margin="10,14,0,14"/>
+        <TextBox x:Name="txtResponseDelayed" Grid.Row="4" Grid.Column="0"   Height="35"  FontSize="18"  VerticalAlignment="Center" 
+                 Foreground="White" Margin="126,8,10,8" />
+        <TextBlock Text="贴标延时"  Grid.Row="4" Grid.Column="1"  HorizontalAlignment="Left" 
+                   FontSize="18" Height="23" Foreground="White" Margin="10,0,0,0"/>
+        <TextBox x:Name="txtStickLabelDelayed"    Grid.Row="4" Grid.Column="1"  FontSize="18"  Height="35" VerticalAlignment="Center"   Foreground="White" Margin="126,8,10,8"  />
+        <TextBlock Text="贴标高度" Grid.Row="5" Grid.Column="0"   HorizontalAlignment="Left" FontSize="18" Height="23"
+                   Foreground="White" Margin="10,14,0,14"/>
+        <TextBox x:Name="txtStickLabelHeight"  Grid.Row="5" Grid.Column="0"   Height="35" VerticalAlignment="Center" 
+                 FontSize="18"   Foreground="White" Margin="126,8,10,8"  />
+        <!--<TextBlock Text="不良拨料延时" Grid.Row="5" Grid.Column="1"  HorizontalAlignment="Left" FontSize="18" Height="23"  
+                   Foreground="White" Margin="4"/>
+        <TextBox x:Name="txtUnqualifiedDelayTime" Grid.Row="5" Grid.Column="1"  Height="35" VerticalAlignment="Center"   
+                    Foreground="White"   FontSize="18" Margin="126,8,10,8" />-->
+        <!--<TextBlock Text="标签位置1时间" Grid.Row="6" Grid.Column="0"  HorizontalAlignment="Left"  FontSize="18" 
+                   Foreground="White" Margin="10,14,0,14" Width="108"/>
+        <TextBox x:Name="txtLabelPosTime1"  Grid.Row="6" Grid.Column="0"  Height="35" VerticalAlignment="Center"   
+                 Foreground="White"   FontSize="18" Margin="126,8,10,8"/>-->
+        <!--<TextBlock Text="标签位置2时间" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" FontSize="18" Height="23" 
+                   Foreground="White" Margin="10,14,0,14"/>
+        <TextBox x:Name="txtLabelPosTime2" Grid.Row="6" Grid.Column="1"  Height="35" VerticalAlignment="Center"  
+                 Foreground="White"   FontSize="18" Margin="126,8,10,8" />-->
+        <TextBlock Text="标签位置左"  Grid.Row="6" Grid.Column="0"    HorizontalAlignment="Left"  FontSize="18" Height="23"
+                   Foreground="White" Margin="10,14,0,14"/>
+        <TextBox x:Name="txtLabelLeft"  Grid.Row="6" Grid.Column="0"   Height="35" VerticalAlignment="Center"   Foreground="White"   
+                 FontSize="18" Margin="126,8,10,8"/>
+        <TextBlock Text="标签位置右"  HorizontalAlignment="Left"  Grid.Row="5" Grid.Column="1"   FontSize="18" Height="23"
+                   Foreground="White" Margin="10,14,0,14"/>
+        <TextBox x:Name="txtLabelRight" Height="35"  Grid.Row="5" Grid.Column="1"  VerticalAlignment="Center"  
+                 Foreground="White"   FontSize="18" Margin="126,8,10,8" />
+        <Button x:Name="btnSave" Width="190" Margin="42,0,0,0" HorizontalAlignment="Left"
+                   Grid.Row="8"  FontSize="40" Content="保存" Height="80" Click="btnSave_Click"/>
+        <Button x:Name="btnClose" Width="190" Margin="42,0,0,0" HorizontalAlignment="Left"
+                   Grid.Row="8" Grid.Column="1"  FontSize="40" Content="关闭" Height="80" Click="btnClose_Click"/>
+    </Grid>
+</Window>

@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{42C3363A-0BD7-4DF7-B8A1-29E491906B11}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Hnbc.Protocol.SerialCode</RootNamespace>
+    <AssemblyName>Hnbc.Protocol.SerialCode</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Beetle">
+      <HintPath>..\..\Lib\Beetle.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DS\EnumDelegate.cs" />
+    <Compile Include="DS\FactoryCommand.cs" />
+    <Compile Include="DS\SmallDisPlaySerialPortService.cs" />
+    <Compile Include="DS\SmallPrint.cs" />
+    <Compile Include="DS\ReceiveProtocol.cs" />
+    <Compile Include="DS\SendProtocol.cs" />
+    <Compile Include="DS\SerialAgrMian.cs" />
+    <Compile Include="DS\TCPClientManage.cs" />
+    <Compile Include="DS\TCPCommand.cs" />
+    <Compile Include="DS\TCPSendZJCommand.cs" />
+    <Compile Include="DS\TSCLib.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Model\Hnbc.Models\Hnbc.Models.csproj">
+      <Project>{f1fab1a9-c9bd-4a69-bb97-9b57e60d72df}</Project>
+      <Name>Hnbc.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Analy\Hnbc.Tools.Analy.csproj">
+      <Project>{70DD9C29-AD72-4E72-90DB-CE628645A3BF}</Project>
+      <Name>Hnbc.Tools.Analy</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.FastJson\Hnbc.Tools.FastJson.csproj">
+      <Project>{207e91b1-c9f8-4913-88e1-3549ef5f3273}</Project>
+      <Name>Hnbc.Tools.FastJson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Logs\Hnbc.Tools.Logs.csproj">
+      <Project>{4709197c-8ec8-4db8-89ed-ed61444704cb}</Project>
+      <Name>Hnbc.Tools.Logs</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Serial\Hnbc.Tools.Serial.csproj">
+      <Project>{50DAFBF8-8DBB-4714-B787-D81607877D81}</Project>
+      <Name>Hnbc.Tools.Serial</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Tools\Hnbc.Tools.Tcp\Hnbc.Tools.Tcp.csproj">
+      <Project>{6daeeae4-e021-456f-a81e-e6c4f6cd4f7d}</Project>
+      <Name>Hnbc.Tools.Tcp</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="dll\Beetle.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

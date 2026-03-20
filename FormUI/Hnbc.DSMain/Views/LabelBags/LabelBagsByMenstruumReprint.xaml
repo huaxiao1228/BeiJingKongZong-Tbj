@@ -1,0 +1,179 @@
+﻿<UserControl  x:Class="Hnbc.DSMain.Views.LabelBagsByMenstruumReprint"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" 
+             xmlns:CVT="clr-namespace:Hnbc.DSMain.Common"
+            Background="#00101C" >
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <CVT:LabelStateConvert x:Key="labelStateConvert"/>
+            <CVT:BatchColorChange x:Key="batchColorChange" />
+            <CVT:PharmacologyCountConvert x:Key="pharmacologyCountConvert"></CVT:PharmacologyCountConvert>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel   Grid.Row="0"   Orientation="Horizontal"  >
+            <TextBox Text="从" FontSize="30"  Foreground="White"  IsReadOnly="True" />
+            <xctk:DateTimePicker x:Name="txtSDate"  FontSize="12"  Foreground="White"  Width="231" TimeFormat="ShortTime" TimeFormatString="yyyy-MM-dd" ValueChanged="txtSDate_ValueChanged" />
+            <TextBox Text="到" FontSize="30"   Foreground="White"    IsReadOnly="True" />
+            <xctk:DateTimePicker x:Name="txtEDate"  FontSize="12"  Foreground="White" Width="230" TimeFormat="ShortTime" TimeFormatString="yyyy-MM-dd" />
+            <TextBox Text="批次:" FontSize="30"   Foreground="White" IsReadOnly="True"  />
+            <ComboBox x:Name="cbBatchID"  Width="200"    IsEditable="True" FontSize="25"   Foreground="Red" DropDownClosed="cbBatchID_DropDownClosed">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" >
+                            <CheckBox  Checked="cbBatch_Checked" Unchecked="cbBatch_Checked"   IsChecked="False"
+                                      Height="35" FontSize="25"  Background="White"  Tag="{Binding}" Content="{Binding BatchCHName}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <!--科室分组-->
+            <TextBox Text="疗区分组:" FontSize="30"   Foreground="White" IsReadOnly="True"  />
+            <ComboBox x:Name="cbOrgCateGory"  Width="156"    IsEditable="True" FontSize="25"   Foreground="Red" DropDownClosed="cbOrgCateGory_DropDownClosed">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" >
+                            <CheckBox  Checked="cbOrgCateGory_Checked" Unchecked="cbOrgCateGory_Checked"   
+                    			Height="35" FontSize="25"  IsChecked="False"  Background="White"  Tag="{Binding}" Content="{Binding OrgCateGory}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Text="药理分类:" FontSize="30"   Foreground="White" IsReadOnly="True"  />
+            <ComboBox x:Name="cbPharmacology" Width="196"    IsEditable="True"  FontSize="25" Background="White"  Foreground="Red"  DropDownClosed="cbPharmacology_DropDownClosed">
+                <ComboBox.ItemTemplate >
+                    <DataTemplate >
+                        <StackPanel Orientation="Horizontal" >
+                            <CheckBox IsChecked="True" Checked="cbPharmacology_Checked" Unchecked="cbPharmacology_Checked" Tag="{Binding}" 
+                                      Content="{Binding DictionaryValue}" 
+                                      FontSize="18" Background="White" Height="35" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button x:Name="btnSearch" Width="150" Margin="10 0 0 0"  FontSize="30"  Foreground="White"  Content="查询"  Click="btnSearch_Click"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition   Name="gridLeft"  Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="450*"/>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="70"/>
+                </Grid.RowDefinitions>
+                <GroupBox    Grid.Row="0" Padding="0" Header="" >
+                    <GroupBox.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock FontSize="25" Text="溶媒信息"/>
+                        </DataTemplate>
+                    </GroupBox.HeaderTemplate>
+                    <ListBox  Name="listWrapPanel"  Grid.Column="1"   >
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="{x:Type ListBox}">
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  >
+                                    <WrapPanel Orientation="Horizontal"  x:Name="wrapPanelName" IsItemsHost="True" ScrollViewer.CanContentScroll="True">
+                                    </WrapPanel>
+                                </ScrollViewer>
+                            </ControlTemplate>
+                        </ListBox.Template>
+                    </ListBox>
+                </GroupBox>
+                <StackPanel Orientation="Horizontal"  Margin="2" Grid.Row="1" >
+                    <TextBlock Text="规格: " x:Name="lblDrugSPEC"     FontSize="40"  Foreground="Green" Margin="5" />
+                    <TextBlock Text="批次: "  x:Name="lblBatch"  FontSize="40"  Foreground="Fuchsia" Margin="100,5,10,5"   />
+
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"  Margin="2" Grid.Row="2" >
+
+                    <TextBlock Text="总数:0" x:Name="lblTotal"   FontSize="40"  Foreground="Orange" Margin="5"/>
+                    <TextBlock Text="已贴数:"   FontSize="40"  Foreground="Green" Margin="100,5,10,5" />
+                    <TextBlock Text="0" x:Name="lblComplete"   FontSize="40"  Foreground="Green" Margin="5" />
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="90"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="420*"></RowDefinition>
+                        <RowDefinition Height="200"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <GroupBox   Grid.Row="0" Padding="0">
+                        <GroupBox.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock FontSize="25" Text="当前贴标队列"/>
+                            </DataTemplate>
+                        </GroupBox.HeaderTemplate>
+                        <Grid  Name="gridBox"   >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="160"></RowDefinition>
+                                <RowDefinition Height="50"></RowDefinition>
+                                <RowDefinition Height="135"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="溶液名称:"  x:Name="txtCurrentryi"  TextWrapping  = "Wrap"  FontSize="60"  Foreground="Fuchsia"  />
+                            <TextBlock Grid.Row="1"  Text="批次:"  x:Name="txtCurrentbatchyi"    FontSize="35"  Foreground="White"  Padding="0"/>
+                            <Grid Grid.Row="2" >
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition></ColumnDefinition>
+                                    <ColumnDefinition></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Grid  Grid.Column="0"   >
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130"></ColumnDefinition>
+                                        <ColumnDefinition Width="150"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Border  Grid.Column="1" Width="140"   BorderThickness="6" BorderBrush="#32CD32"  CornerRadius="100"   >
+                                        <Label  Content="0"  Name="txtCurrentsumqty"  FontSize="40" FontWeight="Bold" Foreground="#32CD32" HorizontalContentAlignment="Center" VerticalAlignment="Center" Margin="0,14,0,0"></Label>
+                                    </Border>
+                                    <Label  Grid.Column="0"  Content="总贴数" VerticalAlignment="Center" FontWeight="Bold"  Padding="0" FontSize="40" Height="50" Foreground="#32CD32" HorizontalContentAlignment="Center"    ></Label>
+                                </Grid>
+                                <Grid  Grid.Column="1"   >
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130"></ColumnDefinition>
+                                        <ColumnDefinition Width="150"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="1"  Width="140"   BorderThickness="4" BorderBrush="White"  CornerRadius="100"   >
+                                        <Label  Content="0"  Name="txtCurrentendqty"   FontSize="40" FontWeight="Bold" Foreground="White" HorizontalContentAlignment="Center" VerticalAlignment="Center"></Label>
+                                    </Border>
+                                    <Label  Grid.Column="0"  Content="已贴数" Padding="0"  FontWeight="Bold" FontSize="40"   Foreground="White" HorizontalContentAlignment="Center" VerticalAlignment="Center"  ></Label>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </GroupBox>
+                    <!--<DataGrid Name="dgMainDrugList"  Grid.Row="2" HorizontalAlignment="Center"                  
+                          FontSize="24"  Foreground="White" CanUserResizeColumns="False" CanUserSortColumns="False" BorderBrush="#CC000000" Background="{DynamicResource Black}" Margin="6,2,9,-2" Width="800"    >
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="主药名称" Binding="{Binding MainDrugName }"  Width="*" IsReadOnly="True" />
+                            <DataGridTextColumn Header="台号" Binding="{Binding DoctorRemark }"  Width="120" IsReadOnly="True" />
+                            <DataGridTextColumn Header="溶媒数量" Binding="{Binding MenstruumCount}"    Width="120"  IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>-->
+                    <DataGrid Name="dgMainDrugList"     Grid.Row="2"   HorizontalAlignment="Center"                
+                          FontSize="24"  Foreground="White" CanUserResizeColumns="False" CanUserSortColumns="False" BorderBrush="#CC000000" Background="{DynamicResource Black}"    >
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="主药名称" Binding="{Binding MainDrugName }"  Width="300*" IsReadOnly="True" />
+                            <DataGridTextColumn Header="台号" Binding="{Binding DoctorRemark}"    Width="120*"  IsReadOnly="True"/>
+                            <DataGridTextColumn Header="溶媒数量" Binding="{Binding MenstruumCount}"    Width="120*"  IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="btnAutoLabeling" Width="180"   HorizontalAlignment="Right"  Margin="5 5 5 0" FontSize="30" Foreground="White" Content="自动贴标" Height="75" Click="btnAutoLabeling_Click" Tag="1"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+﻿<Window x:Class="Hnbc.DSMain.Controls.MsgView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="系统提示" Height="300"  Width="520"   ResizeMode="NoResize"  Background="WhiteSmoke"  ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen" WindowState="Normal"  Loaded="Window_Loaded" >
+    <Grid>
+        <Grid Margin="10,0,-10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="确定" FontSize="24" Height="62"  Foreground="Black"   HorizontalAlignment="Center"  x:Name="BtnOk" VerticalAlignment="Center" Width="122" Click="BtnOk_Click" Margin="196,173,196,36"   />
+            <Label Content="溶媒异常，请确认!" Name="lblMsg" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"   FontWeight="Bold" FontSize="24" Margin="32,76,39,140"  Foreground="Black"  />
+        </Grid>
+    </Grid>
+</Window>

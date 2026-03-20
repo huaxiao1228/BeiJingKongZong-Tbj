@@ -1,0 +1,25 @@
+﻿<customControls:DazzleWindow x:Class="WPF.CustomControls.Controls.PromptDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:customControls="clr-namespace:WPF.CustomControls"
+        WindowStartupLocation="CenterScreen" 
+    SizeToContent="WidthAndHeight"
+    MinWidth="300"
+    MinHeight="100"
+    ResizeMode="CanMinimize" ShowInTaskbar="False" FontSize="25">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/WPF.CustomControls;component/Themes/background_mainwnd.png"/>
+        </Grid.Background>
+    
+    <StackPanel Margin="5">
+        <TextBlock Name="txtQuestion" Margin="5"/>
+        <TextBox Name="txtResponse" Margin="5"/>
+        <PasswordBox Name="txtPasswordResponse" />
+        <StackPanel Orientation="Horizontal" Margin="5" HorizontalAlignment="Right">
+            <Button Content="_Ok" IsDefault="True" Margin="5" Name="btnOk" Click="btnOk_Click" Width="100"/>
+            <Button Content="_Cancel" IsCancel="True" Margin="5" Name="btnCancel" Click="btnCancel_Click" Width="100" />
+        </StackPanel>
+    </StackPanel>
+    </Grid>
+</customControls:DazzleWindow>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PrintMode Version="1.0">
+<Item Type="Label" Location="126,88" Font="Microsoft Sans Serif,8.999999,1,0,0" Text="患者年龄" Color="0,0,0" Size="35,18" Id="PatientAge"  />
+<Item Type="Label" Location="0,150" Font="黑体,10.5,1,0,0" Text="药品名称" Color="0,0,0" Size="81,20" Id="DrugName"  />
+<Item Type="Label" Location="47,118" Font="宋体,10.5,1,0,0" Text="药品名称(规格)" Color="0,0,0" Size="142,23" Id="label"  />
+<Item Type="Label" Location="370,122" Font="宋体,10.5,1,0,0" Text="数量" Color="0,0,0" Size="58,19" Id="label"  />
+<Item Type="Label" Location="6,59" Font="Microsoft Sans Serif,14.25,1,0,0" Text="床号" Color="0,0,0" Size="55,25" Id="BedNo"  />
+<Item Type="Label" Location="91,90" Font="Microsoft Sans Serif,8.999999,1,0,0" Text="性别" Color="0,0,0" Size="33,16" Id="PatientSex"  />
+<Item Type="Line" Point1="4,350" Point2="4120,350" Color="0,0,0" Width="4" />
+<Item Type="Label" Location="118,389" Font="宋体,9,0,0,0" Text="审核：" Color="0,0,0" Size="40,18" Id="label"  />
+<Item Type="Label" Location="2,358" Font="宋体,9,0,0,0" Text="排药：" Color="0,0,0" Size="40,18" Id="label"  />
+<Item Type="Label" Location="118,359" Font="宋体,9,0,0,0" Text="核对：" Color="0,0,0" Size="46,16" Id="label"  />
+<Item Type="Label" Location="268,360" Font="宋体,9,0,0,0" Text="加药：" Color="0,0,0" Size="45,18" Id="label"  />
+<Item Type="Label" Location="94,59" Font="Microsoft Sans Serif,14.25,1,0,0" Text="患者" Color="0,0,0" Size="68,22" Id="PatientName"  />
+<Item Type="BarCode" Location="195,6" Font="宋体,9,0,0,0" Text="标签条码" Color="0,0,0" Size="112,102" Id="LabelBarCode"  />
+<Item Type="Label" Location="0,389" Font="宋体,9,0,0,0" Text="复核：" Color="0,0,0" Size="40,17" Id="label"  />
+<Item Type="Label" Location="310,39" Font="Microsoft Sans Serif,6.75,0,0,0" Text="用药时间" Color="0,0,0" Size="76,14" Id="FinishTime"  />
+<Item Type="Label" Location="215,102" Font="Microsoft Sans Serif,7.5,0,0,0" Text="条码标签" Color="0,0,0" Size="77,16" Id="LabelBarCode"  />
+<Item Type="Label" Location="8,92" Font="Microsoft Sans Serif,7.5,0,0,0" Text="住院号" Color="0,0,0" Size="49,17" Id="ReceiptID"  />
+<Item Type="Label" Location="310,72" Font="Microsoft Sans Serif,6.75,0,0,0" Text="输液类型:静滴，静推 ,皮下注射" Color="0,0,0" Size="91,16" Id="DrugSpecies"  />
+<Item Type="Label" Location="268,389" Font="宋体,9,0,0,0" Text="确认：" Color="0,0,0" Size="44,16" Id="label"  />
+<Item Type="Label" Location="5,330" Font="宋体,10.5,0,0,0" Text="用药：" Color="0,0,0" Size="56,18" Id="PrintNum"  />
+<Item Type="Label" Location="163,390" Font="宋体,9,0,0,0" Text="审方人" Color="0,0,0" Size="46,17" Id="TrialPersonID"  />
+<Item Type="Label" Location="43,358" Font="宋体,9,0,0,0" Text="排药人" Color="0,0,0" Size="48,18" Id="DrugEjectorID"  />
+<Item Type="Label" Location="166,360" Font="宋体,9,0,0,0" Text="核对人" Color="0,0,0" Size="45,17" Id="DisAdjustID"  />
+<Item Type="Label" Location="314,360" Font="宋体,9,0,0,0" Text="配置人（冲配）" Color="0,0,0" Size="49,18" Id="DisConfigID"  />
+<Item Type="Label" Location="42,390" Font="宋体,9,0,0,0" Text="复核人" Color="0,0,0" Size="48,19" Id="DisReviewID"  />
+<Item Type="Label" Location="371,150" Font="宋体,10.5,0,0,0" Text="数量" Color="0,0,0" Size="43,18" Id="Quality"  />
+<Item Type="Label" Location="310,55" Font="Microsoft Sans Serif,6.75,0,0,0" Text="1、长期医嘱、2、临时医嘱默认2" Color="0,0,0" Size="90,15" Id="Standingorder"  />
+<Item Type="Label" Location="311,90" Font="Microsoft Sans Serif,6.75,0,0,0" Text="处方频次" Color="0,0,0" Size="91,14" Id="Frequency"  />
+<Item Type="Line" Point1="-1,112" Point2="2455,112" Color="0,0,0" Width="4" />
+<Item Type="Label" Location="7,19" Font="Microsoft Sans Serif,12,1,0,0" Text="病区名称" Color="0,0,0" Size="100,23" Id="WarkAreaName"  />
+<Item Type="Line" Point1="43,377" Point2="98,377" Color="0,0,0" Width="5" />
+<Item Type="Line" Point1="164,378" Point2="214,378" Color="0,0,0" Width="6" />
+<Item Type="Line" Point1="314,380" Point2="364,380" Color="0,0,0" Width="6" />
+<Item Type="Line" Point1="42,410" Point2="91,410" Color="0,0,0" Width="6" />
+<Item Type="Line" Point1="162,408" Point2="215,408" Color="0,0,0" Width="6" />
+<Item Type="Label" Location="314,389" Font="宋体,9,0,0,0" Text="预留2" Color="0,0,0" Size="61,17" Id="Extend2"  />
+<Item Type="Line" Point1="1,143" Point2="481,143" Color="0,0,0" Width="4" />
+<Item Type="Label" Location="414,331" Font="宋体,10.5,0,0,0" Text="静配输液批次ID" Color="0,0,0" Size="100,18" Id="ScheduleID"  />
+<Item Type="Label" Location="245,330" Font="宋体,10.5,0,0,0" Text="预留5" Color="0,0,0" Size="147,19" Id="Extend5"  />
+<Item Type="Label" Location="55,4" Font="宋体,9,0,0,0" Text="许昌市立医院输液单" Color="0,0,0" Size="118,21" Id="label"  />
+<Item Type="Label" Location="65,330" Font="宋体,9,0,0,0" Text="用药时间" Color="0,0,0" Size="100,21" Id="FinishTime"  />
+<Item Type="Label" Location="335,14" Font="宋体,9,0,0,0" Text="静配输液批次ID" Color="0,0,0" Size="100,21" Id="ScheduleID"  />
+<Item Type="Label" Location="312,150" Font="宋体,9,0,0,0" Text="剂量" Color="0,0,0" Size="100,21" Id="Dosage"  />
+<Item Type="Label" Location="303,122" Font="宋体,9,0,0,0" Text="剂量" Color="0,0,0" Size="66,24" Id="label"  />
+<Item Type="Label" Location="554,262" Font="宋体,9,0,0,0" Text="子表扩展3" Color="0,0,0" Size="100,21" Id="ExtendDetail3"  />
+<Item Type="Label" Location="560,328" Font="宋体,9,0,0,0" Text="规格英文标识(例如规格是10ml/瓶‘这个字段就是ml)" Color="0,0,0" Size="100,21" Id="BulkUnitEnglish"  />
+<Item Type="Label" Location="560,367" Font="宋体,9,0,0,0" Text="患者姓名" Color="0,0,0" Size="100,21" Id="PatientName"  />
+</PrintMode>

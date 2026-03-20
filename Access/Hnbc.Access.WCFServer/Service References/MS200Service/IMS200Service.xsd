@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Hnbc.Models" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Hnbc.Models" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="MsAddDrug">
+    <xs:sequence>
+      <xs:element name="_addid" nillable="true" type="xs:string" />
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="machineId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsAddDrug" nillable="true" type="tns:MsAddDrug" />
+  <xs:complexType name="MsBreakageDrug">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_breakageid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_reason" nillable="true" type="xs:string" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_WitnessUser_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsBreakageDrug" nillable="true" type="tns:MsBreakageDrug" />
+  <xs:complexType name="MsDestroyedDrug">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_destructionid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:decimal" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_WitnessUser_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsDestroyedDrug" nillable="true" type="tns:MsDestroyedDrug" />
+  <xs:complexType name="MsDrawer">
+    <xs:sequence>
+      <xs:element name="_addortakingdrugcount" type="xs:int" />
+      <xs:element name="_alarmnum" type="xs:int" />
+      <xs:element name="_availabledate" type="xs:dateTime" />
+      <xs:element name="_barcode" nillable="true" type="xs:string" />
+      <xs:element name="_batchno" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerpos" nillable="true" type="xs:string" />
+      <xs:element name="_drawertype" type="xs:int" />
+      <xs:element name="_druggyzz" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_druglevel" type="xs:int" />
+      <xs:element name="_drugname" nillable="true" type="xs:string" />
+      <xs:element name="_drugprice" type="xs:decimal" />
+      <xs:element name="_drugtype" type="xs:int" />
+      <xs:element name="_drugunit" nillable="true" type="xs:string" />
+      <xs:element name="_firstpy" nillable="true" type="xs:string" />
+      <xs:element name="_frameid" nillable="true" type="xs:string" />
+      <xs:element name="_hisdrugid" nillable="true" type="xs:string" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_producerid" nillable="true" type="xs:string" />
+      <xs:element name="_productiondate" type="xs:dateTime" />
+      <xs:element name="_quantity" type="xs:int" />
+      <xs:element name="_x003C_AbsoluteQuantity_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_AbsoluteState_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_BatchID_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_CurrentQuantity_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_DrugSPEC_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ElectricID_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IsSelect_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_OpertionTakeDrugType_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_Position_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ProducerName_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_SafetyRange_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="drawerTypeText" nillable="true" type="xs:string" />
+      <xs:element name="isAutoCount" type="xs:boolean" />
+      <xs:element name="isErrorDrawer" type="xs:boolean" />
+      <xs:element name="isExistDrug" type="xs:boolean" />
+      <xs:element name="operationId" nillable="true" type="xs:string" />
+      <xs:element name="stockState" nillable="true" type="xs:string" />
+      <xs:element name="takePlanQty" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsDrawer" nillable="true" type="tns:MsDrawer" />
+  <xs:complexType name="ArrayOfMsDrawer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MsDrawer" nillable="true" type="tns:MsDrawer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMsDrawer" nillable="true" type="tns:ArrayOfMsDrawer" />
+  <xs:complexType name="ArrayOfMsPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MsPackage" nillable="true" type="tns:MsPackage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMsPackage" nillable="true" type="tns:ArrayOfMsPackage" />
+  <xs:complexType name="MsPackage">
+    <xs:sequence>
+      <xs:element name="CurrentDetailes" nillable="true" type="tns:ArrayOfMsPackageDetaile" />
+      <xs:element name="_createtime" type="xs:dateTime" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_opcreateuserid" nillable="true" type="xs:string" />
+      <xs:element name="_packagename" nillable="true" type="xs:string" />
+      <xs:element name="_packagetype" type="xs:int" />
+      <xs:element name="_packid" nillable="true" type="xs:string" />
+      <xs:element name="_remarks" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_EmployeeName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsPackage" nillable="true" type="tns:MsPackage" />
+  <xs:complexType name="ArrayOfMsPackageDetaile">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MsPackageDetaile" nillable="true" type="tns:MsPackageDetaile" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMsPackageDetaile" nillable="true" type="tns:ArrayOfMsPackageDetaile" />
+  <xs:complexType name="MsPackageDetaile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DrugId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExDrugName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExDrugSPEC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExHISDrugID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExProducerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExProducerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Qty" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsPackageDetaile" nillable="true" type="tns:MsPackageDetaile" />
+  <xs:complexType name="MsRecycleDrug">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_recycleid" nillable="true" type="xs:string" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_WitnessUser_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsRecycleDrug" nillable="true" type="tns:MsRecycleDrug" />
+  <xs:complexType name="MsReturnDrug">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_returnid" nillable="true" type="xs:string" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_WitnessUser_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsReturnDrug" nillable="true" type="tns:MsReturnDrug" />
+  <xs:complexType name="MsTakingdrug">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_breakageqty" type="xs:int" />
+      <xs:element name="_destroyedqty" type="xs:decimal" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_emptyqty" type="xs:int" />
+      <xs:element name="_extend1" nillable="true" type="xs:string" />
+      <xs:element name="_extend2" nillable="true" type="xs:string" />
+      <xs:element name="_extend3" nillable="true" type="xs:string" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_opid" nillable="true" type="xs:string" />
+      <xs:element name="_opstatus" type="xs:int" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_returnqty" type="xs:int" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_takingtype" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsTakingdrug" nillable="true" type="tns:MsTakingdrug" />
+  <xs:complexType name="ArrayOfMsTakingMyPatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MsTakingMyPatient" nillable="true" type="tns:MsTakingMyPatient" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMsTakingMyPatient" nillable="true" type="tns:ArrayOfMsTakingMyPatient" />
+  <xs:complexType name="MsTakingMyPatient">
+    <xs:sequence>
+      <xs:element name="_actualqty" type="xs:long" />
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_batchno" nillable="true" type="xs:string" />
+      <xs:element name="_breakageqty" type="xs:int" />
+      <xs:element name="_destroyedqty" type="xs:decimal" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_drugname" nillable="true" type="xs:string" />
+      <xs:element name="_drugspec" nillable="true" type="xs:string" />
+      <xs:element name="_employeenamei" nillable="true" type="xs:string" />
+      <xs:element name="_employeenameii" nillable="true" type="xs:string" />
+      <xs:element name="_emptyqty" type="xs:int" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_opid" nillable="true" type="xs:string" />
+      <xs:element name="_opstatus" type="xs:int" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_returnqty" type="xs:int" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_takingtype" type="xs:int" />
+      <xs:element name="_x003C_Dosage_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_Usage_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsTakingMyPatient" nillable="true" type="tns:MsTakingMyPatient" />
+  <xs:complexType name="ArrayOfMsTakingFourInone">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MsTakingFourInone" nillable="true" type="tns:MsTakingFourInone" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMsTakingFourInone" nillable="true" type="tns:ArrayOfMsTakingFourInone" />
+  <xs:complexType name="MsTakingFourInone">
+    <xs:sequence>
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_breakageqty" type="xs:int" />
+      <xs:element name="_destroyedqty" type="xs:decimal" />
+      <xs:element name="_drawerbatchid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerid" nillable="true" type="xs:string" />
+      <xs:element name="_drawerpos" nillable="true" type="xs:string" />
+      <xs:element name="_drawertype" type="xs:int" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_drugname" nillable="true" type="xs:string" />
+      <xs:element name="_drugspec" nillable="true" type="xs:string" />
+      <xs:element name="_drugtype" type="xs:int" />
+      <xs:element name="_emptyqty" type="xs:int" />
+      <xs:element name="_frameid" nillable="true" type="xs:string" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_operationname" nillable="true" type="xs:string" />
+      <xs:element name="_opid" nillable="true" type="xs:string" />
+      <xs:element name="_opstatus" type="xs:int" />
+      <xs:element name="_optime" type="xs:dateTime" />
+      <xs:element name="_opuseri" nillable="true" type="xs:string" />
+      <xs:element name="_opuserii" nillable="true" type="xs:string" />
+      <xs:element name="_patientage" nillable="true" type="xs:string" />
+      <xs:element name="_patientid" nillable="true" type="xs:string" />
+      <xs:element name="_patientname" nillable="true" type="xs:string" />
+      <xs:element name="_patientsex" nillable="true" type="xs:string" />
+      <xs:element name="_qty" type="xs:int" />
+      <xs:element name="_returnqty" type="xs:int" />
+      <xs:element name="_takingid" nillable="true" type="xs:string" />
+      <xs:element name="_takingtype" type="xs:int" />
+      <xs:element name="_x003C_ActualQty_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_BatchNo_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_DrawerDrugId_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_EmployeeNameII_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_EmployeeNameI_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_IndexNo_x003E_k__BackingField" type="xs:unsignedByte" />
+      <xs:element name="_x003C_IndexReturnQty_x003E_k__BackingField" type="xs:int" />
+      <xs:element name="_x003C_IsAutoCount_x003E_k__BackingField" type="xs:boolean" />
+      <xs:element name="_x003C_Position_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MsTakingFourInone" nillable="true" type="tns:MsTakingFourInone" />
+  <xs:complexType name="ArrayOfMSysDrug">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysDrug" nillable="true" type="tns:MSysDrug" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysDrug" nillable="true" type="tns:ArrayOfMSysDrug" />
+  <xs:complexType name="MSysDrug">
+    <xs:sequence>
+      <xs:element name="_barcode" nillable="true" type="xs:string" />
+      <xs:element name="_drugform" nillable="true" type="xs:string" />
+      <xs:element name="_druggyzz" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_druglevel" type="xs:int" />
+      <xs:element name="_drugname" nillable="true" type="xs:string" />
+      <xs:element name="_drugprice" type="xs:decimal" />
+      <xs:element name="_drugspec" nillable="true" type="xs:string" />
+      <xs:element name="_drugtype" type="xs:int" />
+      <xs:element name="_drugunit" nillable="true" type="xs:string" />
+      <xs:element name="_drugweight" type="xs:int" />
+      <xs:element name="_firstpy" nillable="true" type="xs:string" />
+      <xs:element name="_height" type="xs:int" />
+      <xs:element name="_hisdrugid" nillable="true" type="xs:string" />
+      <xs:element name="_length" type="xs:int" />
+      <xs:element name="_lotno" nillable="true" type="xs:string" />
+      <xs:element name="_producerid" nillable="true" type="xs:string" />
+      <xs:element name="_width" type="xs:int" />
+      <xs:element name="_x003C_HISProducerId_x003E_k__BackingField" nillable="true" type="xs:string" />
+      <xs:element name="_x003C_ProducerName_x003E_k__BackingField" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysDrug" nillable="true" type="tns:MSysDrug" />
+  <xs:complexType name="ArrayOfMSysDrugBatch">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysDrugBatch" nillable="true" type="tns:MSysDrugBatch" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysDrugBatch" nillable="true" type="tns:ArrayOfMSysDrugBatch" />
+  <xs:complexType name="MSysDrugBatch">
+    <xs:sequence>
+      <xs:element name="_availabledate" type="xs:dateTime" />
+      <xs:element name="_batchid" nillable="true" type="xs:string" />
+      <xs:element name="_batchno" nillable="true" type="xs:string" />
+      <xs:element name="_drugid" nillable="true" type="xs:string" />
+      <xs:element name="_packageqty" type="xs:int" />
+      <xs:element name="_productiondate" type="xs:dateTime" />
+      <xs:element name="_safetyrange" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysDrugBatch" nillable="true" type="tns:MSysDrugBatch" />
+  <xs:complexType name="ArrayOfMSysOperation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysOperation" nillable="true" type="tns:MSysOperation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysOperation" nillable="true" type="tns:ArrayOfMSysOperation" />
+  <xs:complexType name="MSysOperation">
+    <xs:sequence>
+      <xs:element name="_anesthesia" nillable="true" type="xs:string" />
+      <xs:element name="_bedno" nillable="true" type="xs:string" />
+      <xs:element name="_bodyposition" nillable="true" type="xs:string" />
+      <xs:element name="_departmentid" nillable="true" type="xs:string" />
+      <xs:element name="_departmentname" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid1" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid2" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid3" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid4" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid5" nillable="true" type="xs:string" />
+      <xs:element name="_doctorid6" nillable="true" type="xs:string" />
+      <xs:element name="_familyphone" nillable="true" type="xs:string" />
+      <xs:element name="_firstpy" nillable="true" type="xs:string" />
+      <xs:element name="_hispatientid" nillable="true" type="xs:string" />
+      <xs:element name="_infection" nillable="true" type="xs:string" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_operationbed" nillable="true" type="xs:string" />
+      <xs:element name="_operationendtime" type="xs:dateTime" />
+      <xs:element name="_operationid" nillable="true" type="xs:string" />
+      <xs:element name="_operationlevel" nillable="true" type="xs:string" />
+      <xs:element name="_operationname" nillable="true" type="xs:string" />
+      <xs:element name="_operationroom" nillable="true" type="xs:string" />
+      <xs:element name="_operationroomno" nillable="true" type="xs:string" />
+      <xs:element name="_operationstatus" nillable="true" type="xs:string" />
+      <xs:element name="_operationtime" type="xs:dateTime" />
+      <xs:element name="_operativemethods" nillable="true" type="xs:string" />
+      <xs:element name="_opstatus" nillable="true" type="xs:string" />
+      <xs:element name="_opstatusuptime" type="xs:dateTime" />
+      <xs:element name="_opuser" nillable="true" type="xs:string" />
+      <xs:element name="_opuseremployeename" nillable="true" type="xs:string" />
+      <xs:element name="_patientage" nillable="true" type="xs:string" />
+      <xs:element name="_patientid" nillable="true" type="xs:string" />
+      <xs:element name="_patientidcard" nillable="true" type="xs:string" />
+      <xs:element name="_patientname" nillable="true" type="xs:string" />
+      <xs:element name="_patientno" nillable="true" type="xs:string" />
+      <xs:element name="_patientsex" nillable="true" type="xs:string" />
+      <xs:element name="_patientssn" nillable="true" type="xs:string" />
+      <xs:element name="_roomno" nillable="true" type="xs:string" />
+      <xs:element name="_roomnoname" nillable="true" type="xs:string" />
+      <xs:element name="_specialequipment" nillable="true" type="xs:string" />
+      <xs:element name="_specialexamination" nillable="true" type="xs:string" />
+      <xs:element name="_woundlevel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysOperation" nillable="true" type="tns:MSysOperation" />
+  <xs:complexType name="ArrayOfMSysPatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysPatient" nillable="true" type="tns:MSysPatient" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysPatient" nillable="true" type="tns:ArrayOfMSysPatient" />
+  <xs:complexType name="MSysPatient">
+    <xs:sequence>
+      <xs:element name="_familyphone" nillable="true" type="xs:string" />
+      <xs:element name="_firstpy" nillable="true" type="xs:string" />
+      <xs:element name="_hispatientid" nillable="true" type="xs:string" />
+      <xs:element name="_isenable" type="xs:boolean" />
+      <xs:element name="_patientage" nillable="true" type="xs:string" />
+      <xs:element name="_patientid" nillable="true" type="xs:string" />
+      <xs:element name="_patientidcard" nillable="true" type="xs:string" />
+      <xs:element name="_patientname" nillable="true" type="xs:string" />
+      <xs:element name="_patientno" nillable="true" type="xs:string" />
+      <xs:element name="_patientsex" nillable="true" type="xs:string" />
+      <xs:element name="_patientssn" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysPatient" nillable="true" type="tns:MSysPatient" />
+  <xs:complexType name="ArrayOfMSysDeviceZone">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysDeviceZone" nillable="true" type="tns:MSysDeviceZone" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysDeviceZone" nillable="true" type="tns:ArrayOfMSysDeviceZone" />
+  <xs:complexType name="MSysDeviceZone">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DeviceZoneID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeviceZoneName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MachineID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MachineType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysDeviceZone" nillable="true" type="tns:MSysDeviceZone" />
+  <xs:complexType name="ArrayOfMSysPrescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysPrescription" nillable="true" type="tns:MSysPrescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysPrescription" nillable="true" type="tns:ArrayOfMSysPrescription" />
+  <xs:complexType name="MSysPrescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Diagnostic" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DoctorID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmployeeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HISPrescriptionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ListDetail" nillable="true" type="tns:ArrayOfMSysPrescriptionDetail" />
+      <xs:element minOccurs="0" name="MachineID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrgID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrganizationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientAge" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientIDCard" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientNameFristPY" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientSSN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PatientSex" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrescriptionCreateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PrescriptionFinishTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PrescriptionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrescriptionSource" type="xs:int" />
+      <xs:element minOccurs="0" name="PrescriptionStatus" type="xs:int" />
+      <xs:element minOccurs="0" name="PrescriptionType" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysPrescription" nillable="true" type="tns:MSysPrescription" />
+  <xs:complexType name="ArrayOfMSysPrescriptionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysPrescriptionDetail" nillable="true" type="tns:MSysPrescriptionDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysPrescriptionDetail" nillable="true" type="tns:ArrayOfMSysPrescriptionDetail" />
+  <xs:complexType name="MSysPrescriptionDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActualQty" type="xs:int" />
+      <xs:element minOccurs="0" name="BatchID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BulkQty" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrentQty" type="xs:int" />
+      <xs:element minOccurs="0" name="DrawerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrawerPos" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrawerType" type="xs:int" />
+      <xs:element minOccurs="0" name="DrugID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrugLevel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrugName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrugSPEC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DrugType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FrameID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsAutoCount" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsExistDrug" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MachineId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackageQty" type="xs:int" />
+      <xs:element minOccurs="0" name="Position" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrescriptionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VisStatus" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysPrescriptionDetail" nillable="true" type="tns:MSysPrescriptionDetail" />
+  <xs:complexType name="ArrayOfMSysFramUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysFramUser" nillable="true" type="tns:MSysFramUser" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysFramUser" nillable="true" type="tns:ArrayOfMSysFramUser" />
+  <xs:complexType name="MSysFramUser">
+    <xs:sequence>
+      <xs:element name="_age" type="xs:int" />
+      <xs:element name="_email" nillable="true" type="xs:string" />
+      <xs:element name="_employeeid" nillable="true" type="xs:string" />
+      <xs:element name="_employeename" nillable="true" type="xs:string" />
+      <xs:element name="_hisemployeeid" nillable="true" type="xs:string" />
+      <xs:element name="_isenable" type="xs:boolean" />
+      <xs:element name="_jobtitle" nillable="true" type="xs:string" />
+      <xs:element name="_loginname" nillable="true" type="xs:string" />
+      <xs:element name="_organizationid" nillable="true" type="xs:string" />
+      <xs:element name="_phone" nillable="true" type="xs:string" />
+      <xs:element name="_photograph" nillable="true" type="xs:base64Binary" />
+      <xs:element name="_pwd" nillable="true" type="xs:string" />
+      <xs:element name="_roleid" nillable="true" type="xs:string" />
+      <xs:element name="_sex" nillable="true" type="xs:string" />
+      <xs:element name="_sgfingerprint1" nillable="true" type="xs:string" />
+      <xs:element name="_sgfingerprint2" nillable="true" type="xs:string" />
+      <xs:element name="_sgfingerprint3" nillable="true" type="xs:string" />
+      <xs:element name="_tel" nillable="true" type="xs:string" />
+      <xs:element name="_userid" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysFramUser" nillable="true" type="tns:MSysFramUser" />
+  <xs:complexType name="ArrayOfMSysFramRoleMenu">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysFramRoleMenu" nillable="true" type="tns:MSysFramRoleMenu" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysFramRoleMenu" nillable="true" type="tns:ArrayOfMSysFramRoleMenu" />
+  <xs:complexType name="MSysFramRoleMenu">
+    <xs:sequence>
+      <xs:element name="_linkurl" nillable="true" type="xs:string" />
+      <xs:element name="_menudescription" nillable="true" type="xs:string" />
+      <xs:element name="_menuid" nillable="true" type="xs:string" />
+      <xs:element name="_menuname" nillable="true" type="xs:string" />
+      <xs:element name="_menutype" type="xs:int" />
+      <xs:element name="_parentid" nillable="true" type="xs:string" />
+      <xs:element name="_roledescription" nillable="true" type="xs:string" />
+      <xs:element name="_roleid" nillable="true" type="xs:string" />
+      <xs:element name="_rolelevel" type="xs:int" />
+      <xs:element name="_rolename" nillable="true" type="xs:string" />
+      <xs:element name="_roletype" type="xs:int" />
+      <xs:element name="_sortno" type="xs:int" />
+      <xs:element name="_userid" nillable="true" type="xs:string" />
+      <xs:element name="imageName" nillable="true" type="xs:string" />
+      <xs:element name="weight" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysFramRoleMenu" nillable="true" type="tns:MSysFramRoleMenu" />
+  <xs:complexType name="MSysMachine">
+    <xs:sequence>
+      <xs:element name="_Organization" nillable="true" type="tns:MSysOrganization" />
+      <xs:element name="_isenable" type="xs:boolean" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_machinename" nillable="true" type="xs:string" />
+      <xs:element name="_machineno" nillable="true" type="xs:string" />
+      <xs:element name="_machinetype" type="xs:int" />
+      <xs:element name="_networkip" nillable="true" type="xs:string" />
+      <xs:element name="_organizationid" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysMachine" nillable="true" type="tns:MSysMachine" />
+  <xs:complexType name="MSysOrganization">
+    <xs:sequence>
+      <xs:element name="_flooraddress" nillable="true" type="xs:string" />
+      <xs:element name="_hisorganizationid" nillable="true" type="xs:string" />
+      <xs:element name="_isenable" type="xs:boolean" />
+      <xs:element name="_organizationid" nillable="true" type="xs:string" />
+      <xs:element name="_organizationname" nillable="true" type="xs:string" />
+      <xs:element name="_organizationtype" type="xs:int" />
+      <xs:element name="_orgdesc" nillable="true" type="xs:string" />
+      <xs:element name="_paraentid" nillable="true" type="xs:string" />
+      <xs:element name="_sortno" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysOrganization" nillable="true" type="tns:MSysOrganization" />
+  <xs:complexType name="MSysVideo">
+    <xs:sequence>
+      <xs:element name="_endtime" type="xs:dateTime" />
+      <xs:element name="_machineid" nillable="true" type="xs:string" />
+      <xs:element name="_starttime" type="xs:dateTime" />
+      <xs:element name="_userid" nillable="true" type="xs:string" />
+      <xs:element name="_videoid" nillable="true" type="xs:string" />
+      <xs:element name="_videourl" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysVideo" nillable="true" type="tns:MSysVideo" />
+  <xs:complexType name="ArrayOfMSysOrganization">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysOrganization" nillable="true" type="tns:MSysOrganization" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysOrganization" nillable="true" type="tns:ArrayOfMSysOrganization" />
+  <xs:complexType name="MSysDictionary">
+    <xs:sequence>
+      <xs:element name="_categoryid" nillable="true" type="xs:string" />
+      <xs:element name="_dictionaryid" nillable="true" type="xs:string" />
+      <xs:element name="_dictionarykey" nillable="true" type="xs:string" />
+      <xs:element name="_dictionaryvalue" nillable="true" type="xs:string" />
+      <xs:element name="_isenable" type="xs:boolean" />
+      <xs:element name="_remark" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysDictionary" nillable="true" type="tns:MSysDictionary" />
+  <xs:complexType name="MSysEmployeeDetail">
+    <xs:sequence>
+      <xs:element name="_employeeid" nillable="true" type="xs:string" />
+      <xs:element name="_photograph" nillable="true" type="xs:base64Binary" />
+      <xs:element name="_sgfingerprint1" nillable="true" type="xs:string" />
+      <xs:element name="_sgfingerprint2" nillable="true" type="xs:string" />
+      <xs:element name="_sgfingerprint3" nillable="true" type="xs:string" />
+      <xs:element name="_sys_employeeid" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysEmployeeDetail" nillable="true" type="tns:MSysEmployeeDetail" />
+  <xs:complexType name="ArrayOfMSysDataPermission">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MSysDataPermission" nillable="true" type="tns:MSysDataPermission" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMSysDataPermission" nillable="true" type="tns:ArrayOfMSysDataPermission" />
+  <xs:complexType name="MSysDataPermission">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PermissionType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PermissionValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MSysDataPermission" nillable="true" type="tns:MSysDataPermission" />
+</xs:schema>

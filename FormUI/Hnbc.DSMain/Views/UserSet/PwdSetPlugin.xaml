@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="Hnbc.DSMain.Views.PwdSetPlugin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+            
+             Height="800" Width="1920">
+    <Grid>
+
+        <Grid HorizontalAlignment="Stretch"   VerticalAlignment="Stretch" Height="400" Width="700">
+            <Border CornerRadius="20" Height="Auto" BorderBrush="CadetBlue" BorderThickness="2">
+
+                <!--<Border.Background>
+                    <ImageBrush ImageSource="/Hnbc.ZDGMain;component/Resources/Img/mainBackground.png" />
+                </Border.Background>-->
+            </Border>
+            <Image Margin="54,57,542,232" Source="/Hnbc.DSMain;component/Resources/Img/userpwd.png"/>
+            <Label Content="新密码"  Foreground="White" FontSize="35" Height="55" HorizontalAlignment="Left" Margin="192,0,0,252" x:Name="labPwd" VerticalAlignment="Bottom" Width="121" />
+            <Label Content="旧密码"   Foreground="White"  FontSize="35" Height="54" HorizontalAlignment="Left" Margin="188,23,0,0" x:Name="labLonName" VerticalAlignment="Top" Width="125" />
+            <Label Content="确认密码"   Foreground="White"  FontSize="35" Height="54" HorizontalAlignment="Left" Margin="192,163,0,0" x:Name="confrontPwd" VerticalAlignment="Top" />
+            <Label Content=""     Foreground="Red"  FontSize="20" Height="54" HorizontalAlignment="Left" Margin="30,177,0,0" Name="labUser" VerticalAlignment="Top" Width="144" />
+            <PasswordBox   Height="40" FontSize="25" Password="" Name="txtOldPwd" Margin="350,33,83,327" MaxLength="6"/>
+            <PasswordBox  Height="40" FontSize="25"  Password=""  Name="txtNewPwd" Margin="350,177,83,183"  MaxLength="6"/>
+            <PasswordBox   Height="40" FontSize="25"  Password=""  Name="txtNewCfPwd" Margin="350,108,83,252"  MaxLength="6"/>
+            <Button Content="修改密码" FontSize="35" Height="73"  TabIndex="1"   HorizontalAlignment="Center" Name="BtnUpdatePwd"  Click="BtnUpdatePwd_Click" VerticalAlignment="Center" Width="267"      Margin="350,273,83,54" />
+        </Grid>
+    </Grid>
+</UserControl>

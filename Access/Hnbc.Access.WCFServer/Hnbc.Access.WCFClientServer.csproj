@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{716F5114-BD1E-4067-A043-7F30778DBECD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Hnbc.Access.WCFClientServer</RootNamespace>
+    <AssemblyName>Hnbc.Access.WCFClientServer</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\FormUI\Hnbc.ZDGMain\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\MS200Service\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="ZDG\MsAddDrugServer.cs" />
+    <Compile Include="ZDG\MsBreakageDrugServer.cs" />
+    <Compile Include="ZDG\MsDestroyedDrugServer.cs" />
+    <Compile Include="ZDG\MsDrawerServer.cs" />
+    <Compile Include="ZDG\MsPackageServer.cs" />
+    <Compile Include="ZDG\MsRecycleDrugServer.cs" />
+    <Compile Include="ZDG\MsReturnDrugServer.cs" />
+    <Compile Include="ZDG\MsTakingdrugServer.cs" />
+    <Compile Include="ZDG\MSysDrugServer.cs" />
+    <Compile Include="ZDG\MSysOperationServer.cs" />
+    <Compile Include="ZDG\MSysPrescriptionServer.cs" />
+    <Compile Include="ZDG\MSysUserFramServer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Model\Hnbc.Models\Hnbc.Models.csproj">
+      <Project>{f1fab1a9-c9bd-4a69-bb97-9b57e60d72df}</Project>
+      <Name>Hnbc.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Hnbc.Access.IServer\Hnbc.Access.IServer.csproj">
+      <Project>{ba82b9f2-ea1c-4862-bb9a-666cb4522aaf}</Project>
+      <Name>Hnbc.Access.IServer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\Hnbc.Models.MsDrawer.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MsPackage.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MsTakingFourInone.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MsTakingMyPatient.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysDataPermission.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysDeviceZone.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysDictionary.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysDrug.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysDrugBatch.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysEmployeeDetail.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysFramRoleMenu.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysFramUser.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysMachine.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysOperation.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysOrganization.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysPatient.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.MSysPrescription.datasource" />
+    <None Include="Properties\DataSources\Hnbc.Models.SysUser.datasource" />
+    <None Include="Properties\DataSources\System.Data.DataSet.datasource" />
+    <None Include="Properties\DataSources\System.Data.DataTable.datasource" />
+    <None Include="Service References\MS200Service\IMS200Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MS200Service\IMS200Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MS200Service\IMS200Service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MS200Service\IMS200Service3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MS200Service\MS200Service.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MS200Service\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MS200Service\IMS200Service.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MS200Service\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MS200Service\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MS200Service\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

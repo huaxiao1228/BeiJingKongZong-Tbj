@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="Hnbc.DSMain.Views.HistoryDataPlugin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"  
+             Background="#778899"
+             Height="900" >
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Hnbc.Tools.SrtImgResoures;component/DataGridStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="100*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"   >
+            <TextBlock Text="批次:"      FontSize="30" Height="45" HorizontalAlignment="Center"  VerticalAlignment="Center"   Foreground="White"  />
+            <ComboBox x:Name="TxtBatchID"    FontSize="30"  Height="46" 
+                      Tag="{Binding}"     Width="127" VerticalAlignment="Center"   Foreground="White" Margin="0,2"  />
+            <TextBlock Text="打印编号:"   HorizontalAlignment="Right"  FontSize="30" Height="45"     Foreground="White" />
+            <TextBox x:Name="TxtPrintNum"    FontSize="18"  Height="45"  Width="150" VerticalAlignment="Center"   Foreground="White"   />
+            <TextBlock Text="标签号:"   HorizontalAlignment="Right"  FontSize="30" Height="45"     Foreground="White" />
+            <TextBox x:Name="TxtLableBarCode"    FontSize="18"  Height="46"  Width="120" VerticalAlignment="Center"   Foreground="White" Margin="0,2"   />
+            <TextBlock Text="贴标时间:"   HorizontalAlignment="Right"  FontSize="30" Height="45" Foreground="White" />
+            <xctk:DateTimePicker x:Name="txtSDate"  FontSize="12" Height="45" Width="200"    TimeFormat="ShortTime" TimeFormatString="yyyy-MM-dd"  Foreground="White"/>
+            <TextBlock  Foreground="White" ><Run Text="到"  FontSize="35"/></TextBlock>
+            <xctk:DateTimePicker x:Name="txtEDate"  FontSize="12" Height="45" Width="200"   TimeFormat="ShortTime" TimeFormatString="yyyy-MM-dd"  Foreground="White"/>
+            <Button x:Name="btnSearch"     Width="130"  Height="45"  FontSize="25" Margin="2" Content="查  询"  Click="btnQuery_Click"/>
+            <Button x:Name="btnAddTranPrint"  Width="130" Height="45"  FontSize="25" Margin="2" Content="加入补贴" Click="btnAddTranPrint_Click"/>
+        </StackPanel>
+        <DataGrid Name="dataQueueList" Grid.Row="1" 
+                  AutoGenerateColumns="False"  FontSize="18" ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto" CanUserSortColumns="True"   
+                  IsReadOnly="True" CanUserResizeColumns="True" CanUserResizeRows="False"  
+                  SelectionMode="Single" CanUserReorderColumns="False" RowHeaderWidth="0" 
+                  CanUserAddRows="False" VerticalContentAlignment="Stretch" Grid.ColumnSpan="2">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="选择" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox Name="cbStatus" IsChecked="{Binding IsCheck}" Tag="{Binding IsCheck}" Click="ckbSelectedAll_Checked" Background="WhiteSmoke" >
+                            </CheckBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="打印序列号"  Binding="{Binding PrintNum }" MinWidth="100" />
+                <DataGridTextColumn Header="批次"  Binding="{Binding BatchName}" MinWidth="80"  />
+                <DataGridTextColumn Header="溶媒名"  Binding="{Binding DrugName}" MinWidth="180" />
+                <DataGridTextColumn Header="规格"  Binding="{Binding DrugSpec}" MinWidth="80"  />
+                <DataGridTextColumn Header="患者"  Binding="{Binding PatientName}" MinWidth="160" />
+                <DataGridTextColumn Header="科室"  Binding="{Binding OrganizationName}" MinWidth="240" />
+                <DataGridTextColumn Header="床号"  Binding="{Binding BedNo}" MinWidth="90" />
+                <DataGridTextColumn Header="贴标时间"  Binding="{Binding CreateTime,StringFormat='yyyy-MM-dd HH:mm:ss'}" MinWidth="240" />
+                <DataGridTextColumn Header="标签序列号"  Binding="{Binding LabelBarCode }" MinWidth="150" />
+             
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
